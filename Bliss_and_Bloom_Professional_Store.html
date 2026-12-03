@@ -360,7 +360,64 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
+ 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  import {
+    getStorage,
+    ref,
+    uploadBytes,
+    getDownloadURL
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+
+  import {
+    getAuth,
+    signInAnonymously
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "bliss-and-bloom-40bba.firebaseapp.com",
+    projectId: "bliss-and-bloom-40bba",
+    storageBucket: "bliss-and-bloom-40bba.firebasestorage.app",
+    messagingSenderId: "198370936222",
+    appId: "1:198370936222:web:68b34608cb807a8fb8c28f",
+    measurementId: "G-TSRY8T8LDT"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const storage = getStorage(app);
+  const auth = getAuth(app);
+
+  const authReady = signInAnonymously(auth);
+
+  window.bbFirebase = {
+    db,
+    storage,
+    auth,
+    collection,
+    addDoc,
+    serverTimestamp,
+    ref,
+    uploadBytes,
+    getDownloadURL,
+    authReady
+  };
+
+  console.log("Bliss & Bloom Firebase initialized!");
+</script>
+
+
+<header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="Bliss and Bloom home">
         <img class="brand-logo" src="logo.jpeg" alt="Bliss & Bloom logo">
