@@ -1,1065 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fffaf7">
-  <meta name="description" content="Bliss & Bloom by Chavi — handmade cakes, thoughtful gifts and crystal creations in Colombo, Sri Lanka.">
-  <title>Bliss & Bloom by Chavi | Made With Love</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #342326;
-      --muted: #846f70;
-      --rose: #c77f91;
-      --rose-dark: #9c596c;
-      --rose-soft: #f8e9ec;
-      --gold: #bd9856;
-      --cream: #fffaf7;
-      --white: #ffffff;
-      --line: #f0e4e1;
-      --shadow: 0 18px 50px rgba(74, 42, 47, .09);
-      --radius: 22px;
-      --max: 1180px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      min-height: 100vh;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      line-height: 1.6;
-    }
-    body.no-scroll { overflow: hidden; }
-    img { display: block; max-width: 100%; }
-    button, input, textarea { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; text-decoration: none; }
-    button { cursor: pointer; }
-    .serif, h1, h2, h3 { font-family: 'Playfair Display', serif; }
-    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px;
-      color: var(--rose-dark); font-size: .72rem; font-weight: 700;
-      letter-spacing: .19em; text-transform: uppercase;
-    }
-    .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--gold); }
-    .section-heading { max-width: 650px; margin-bottom: 30px; }
-    .section-heading h2 { font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.12; margin-top: 10px; }
-    .section-heading p { color: var(--muted); margin-top: 12px; }
-    .btn {
-      min-height: 48px; display: inline-flex; justify-content: center; align-items: center; gap: 10px;
-      padding: 12px 22px; border: 1px solid transparent; border-radius: 999px;
-      font-weight: 700; font-size: .9rem; transition: .22s ease;
-    }
-    .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 8px 20px rgba(52,35,38,.12); }
-    .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-gold:hover { background: #a9823e; transform: translateY(-2px); }
-    .btn-outline { border-color: #dfc8c5; background: rgba(255,255,255,.7); color: var(--ink); }
-    .btn-outline:hover { border-color: var(--rose); color: var(--rose-dark); }
-
-    /* Header and navigation */
-    .site-header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,250,247,.94); backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(240,228,225,.9);
-    }
-    .header-inner { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
-    .brand-logo {
-      width: 54px; height: 54px; border-radius: 50%; object-fit: cover;
-      border: 2px solid #dfc28d; background: #fff; padding: 2px;
-    }
-    .brand-copy { display: grid; line-height: 1.1; }
-    .brand-name { font: 700 1.17rem 'Playfair Display', serif; letter-spacing: .035em; }
-    .brand-tag { color: var(--gold); font-size: .59rem; letter-spacing: .18em; font-weight: 700; margin-top: 6px; }
-    .main-nav { display: flex; align-items: center; gap: 5px; }
-    .nav-link {
-      position: relative; padding: 11px 13px; color: #6f5c5e;
-      border-radius: 999px; font-size: .86rem; font-weight: 600; transition: .2s ease;
-    }
-    .nav-link:hover, .nav-link.active { color: var(--rose-dark); background: var(--rose-soft); }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .cart-button {
-      position: relative; border: 0; border-radius: 999px; padding: 12px 17px;
-      background: var(--ink); color: #fff; font-size: .86rem; font-weight: 700;
-      transition: .2s ease; white-space: nowrap;
-    }
-    .cart-button:hover { background: var(--rose-dark); transform: translateY(-1px); }
-    .cart-count {
-      display: inline-grid; place-items: center; min-width: 21px; height: 21px;
-      margin-left: 5px; padding: 0 5px; border-radius: 50px; background: var(--gold); color: #fff; font-size: .7rem;
-    }
-    .menu-toggle {
-      display: none; width: 44px; height: 44px; border: 1px solid var(--line);
-      border-radius: 50%; background: #fff; color: var(--ink); font-size: 1.25rem;
-    }
-
-    /* Page transitions */
-    .page { display: none; min-height: 58vh; animation: pageIn .35s ease both; }
-    .page.active { display: block; }
-    @keyframes pageIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Home */
-    .hero {
-      position: relative; isolation: isolate; overflow: hidden;
-      min-height: 590px; display: grid; place-items: center; text-align: center;
-      padding: 74px 20px 80px;
-      background: linear-gradient(120deg, rgba(255,245,245,0.22), rgba(255,250,247,0.22)), url('back1.png') center/cover no-repeat;
-    }
-    .hero::before, .hero::after { content: '✦'; position: absolute; color: rgba(189,152,86,.48); font-size: 30px; z-index: -1; }
-    .hero::before { top: 17%; left: 13%; }
-    .hero::after { right: 14%; bottom: 17%; font-size: 24px; }
-    .hero-content { max-width: 790px; }
-    .hero-logo {
-      width: 128px; height: 128px; object-fit: cover; margin: 0 auto 23px;
-      border-radius: 50%; border: 4px solid rgba(255,255,255,.95);
-      box-shadow: 0 12px 35px rgba(189,152,86,.22);
-    }
-    .hero h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: .99; letter-spacing: -.035em; }
-    .hero h1 em { color: var(--rose); font-weight: 500; }
-    .hero p { max-width: 570px; margin: 20px auto 27px; color: #796568; font-size: 1.02rem; }
-    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 11px; }
-    .hero-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 27px; }
-    .hero-pills span { padding: 8px 14px; border: 1px solid rgba(212,177,170,.65); border-radius: 999px; background: rgba(255,255,255,.65); color: #70595e; font-size: .78rem; }
-    .benefits { padding: 25px 0; border-bottom: 1px solid var(--line); background: #fff; }
-    .benefit-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
-    .benefit { display: flex; justify-content: center; align-items: center; gap: 12px; color: var(--muted); font-size: .85rem; }
-    .benefit-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--rose-soft); font-size: 1.15rem; }
-    .home-products { padding: 82px 0 72px; }
-    .heading-row { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
-    .heading-row .section-heading { margin-bottom: 28px; }
-    .product-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
-    .product-card {
-      overflow: hidden; display: flex; flex-direction: column; min-width: 0;
-      border: 1px solid #f1e7e3; border-radius: 19px; background: #fff;
-      box-shadow: 0 8px 25px rgba(64,39,43,.045); transition: .25s ease;
-    }
-    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-    .product-image-wrap { position: relative; height: 240px; padding: 10px; background: #fff6f6; }
-    .product-image { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-    .product-category { position: absolute; top: 15px; left: 15px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.93); color: var(--rose-dark); font-size: .68rem; font-weight: 700; }
-    .product-info { display: flex; flex-direction: column; flex: 1; padding: 16px; }
-    .product-info h3 { font-size: 1.08rem; line-height: 1.25; }
-    .product-info p { min-height: 42px; margin-top: 7px; color: #927f80; font-size: .78rem; }
-    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
-    .price { color: #9a7434; font-size: .98rem; font-weight: 700; white-space: nowrap; }
-    .add-button { border: 0; border-radius: 999px; padding: 9px 13px; background: var(--rose-soft); color: var(--rose-dark); font-size: .76rem; font-weight: 700; transition: .2s; }
-    .add-button:hover { background: var(--rose-dark); color: #fff; }
-    .home-story { padding: 0 0 82px; }
-    .story-panel {
-      position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr;
-      border-radius: 28px; background: var(--ink); color: #fff0f0;
-    }
-    .story-copy { padding: clamp(28px,5vw,62px); align-self: center; }
-    .story-copy .eyebrow { color: #e4c58e; }
-    .story-copy h2 { margin-top: 12px; font-size: clamp(2rem,4vw,3.2rem); line-height: 1.1; }
-    .story-copy p { max-width: 500px; margin: 16px 0 24px; color: #e0cfd0; font-size: .9rem; }
-    .story-image { min-height: 330px; background: url('c1.jpeg') center/contain no-repeat, #f7e8e8; }
-
-    /* Inner pages */
-    .page-banner { padding: 65px 20px 60px; text-align: center; background: linear-gradient(135deg,#f9e9ec,#fffaf7 68%); border-bottom: 1px solid var(--line); }
-    .page-banner h1 { margin-top: 8px; font-size: clamp(2.5rem,5vw,4rem); line-height: 1.05; }
-    .page-banner p { max-width: 620px; margin: 12px auto 0; color: var(--muted); }
-    .shop-content, .gallery-content { padding: 58px 0 85px; }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 26px; }
-    .filter-button { padding: 10px 17px; border: 1px solid #e9d8d7; border-radius: 999px; background: #fff; color: #755e61; font-size: .82rem; font-weight: 700; transition: .2s; }
-    .filter-button:hover, .filter-button.active { border-color: var(--ink); background: var(--ink); color: #fff; }
-    .empty-products { grid-column: 1/-1; padding: 45px; border: 1px dashed #e4cecc; border-radius: 18px; color: var(--muted); text-align: center; }
-    .about-content { padding: 70px 0 85px; }
-    .about-intro { display: grid; grid-template-columns: .95fr 1.05fr; gap: 55px; align-items: center; }
-    .about-photo { min-height: 430px; border-radius: 26px; background: url('c1.jpeg') center/contain no-repeat, #f7e8e8; box-shadow: var(--shadow); }
-    .about-text h2 { margin: 10px 0 17px; font-size: clamp(2.1rem,4vw,3.5rem); line-height: 1.1; }
-    .about-text p { margin-top: 12px; color: var(--muted); }
-    .about-values { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 55px; }
-    .value-card { padding: 24px; border: 1px solid var(--line); border-radius: 19px; background: #fff; }
-    .value-card span { font-size: 1.7rem; }
-    .value-card h3 { margin-top: 10px; font-size: 1.2rem; }
-    .value-card p { margin-top: 7px; color: var(--muted); font-size: .84rem; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
-    .gallery-item { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
-    .gallery-item img { width: 100%; height: 280px; padding: 9px; object-fit: contain; background: #fff6f6; transition: transform .35s; }
-    .gallery-item:hover img { transform: scale(1.035); }
-    .gallery-caption { padding: 12px 15px 15px; color: var(--muted); font-size: .82rem; }
-    .contact-content { padding: 65px 0 85px; }
-    .contact-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 25px; align-items: stretch; }
-    .contact-info { padding: 34px; border-radius: 23px; background: var(--ink); color: #fff; }
-    .contact-info h2 { margin: 10px 0 13px; font-size: 2.2rem; line-height: 1.1; }
-    .contact-info > p { color: #dfced0; font-size: .9rem; }
-    .contact-detail { display: flex; align-items: flex-start; gap: 13px; margin-top: 24px; color: #f6e6e7; font-size: .88rem; }
-    .contact-detail span { font-size: 1.2rem; }
-    .contact-form { padding: 34px; border: 1px solid var(--line); border-radius: 23px; background: #fff; box-shadow: 0 8px 25px rgba(64,39,43,.04); }
-    .contact-form h2 { margin-bottom: 20px; font-size: 1.8rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .field { margin-bottom: 15px; }
-    .field label { display: block; margin-bottom: 6px; color: #6d555a; font-size: .8rem; font-weight: 700; }
-    .field input, .field textarea { width: 100%; border: 1px solid #eadedd; border-radius: 12px; outline: none; padding: 12px 14px; background: #fffdfc; color: var(--ink); transition: .2s; }
-    .field input:focus, .field textarea:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(199,127,145,.12); }
-    .field textarea { min-height: 125px; resize: vertical; }
-
-
-    /* Product details and inventory */
-    .product-card { cursor:pointer; }
-    .stock-pill { display:inline-flex; align-items:center; gap:6px; margin-top:8px; font-size:.72rem; font-weight:700; color:#287a50; }
-    .stock-pill.low { color:#b87922; } .stock-pill.out { color:#b34f5d; }
-    .stock-dot { width:7px; height:7px; border-radius:50%; background:currentColor; }
-    .product-detail-content { padding:55px 0 85px; }
-    .detail-back { display:inline-flex; gap:8px; margin-bottom:25px; color:var(--rose-dark); font-weight:700; }
-    .detail-layout { display:grid; grid-template-columns:1.05fr .95fr; gap:55px; align-items:start; }
-    .detail-image-panel { padding:18px; border:1px solid var(--line); border-radius:25px; background:#fff; }
-    .detail-image { width:100%; height:490px; object-fit:contain; border-radius:16px; background:#fff7f7; }
-    .detail-info { padding:15px 0; } .detail-info h1 { margin:10px 0 12px; font-size:clamp(2rem,4vw,3.1rem); line-height:1.12; }
-    .detail-price { margin:18px 0; color:#9a7434; font-size:1.55rem; font-weight:700; }
-    .detail-description { color:var(--muted); line-height:1.8; }
-    .detail-meta { display:grid; gap:12px; margin:24px 0; padding:19px; border:1px solid var(--line); border-radius:15px; background:#fff; }
-    .detail-meta-row { display:flex; justify-content:space-between; gap:15px; font-size:.88rem; }
-    .detail-meta-row span:first-child { color:var(--muted); }
-    .detail-qty { display:flex; align-items:center; gap:14px; margin:22px 0; }
-    .detail-qty button { width:39px; height:39px; border:1px solid var(--line); border-radius:50%; background:#fff; font-size:1.15rem; }
-    .detail-add { width:100%; min-height:52px; border:0; border-radius:999px; background:var(--ink); color:#fff; font-weight:700; }
-    .detail-add:disabled { opacity:.45; cursor:not-allowed; }
-    .payment-note { margin-top:17px; padding:15px; border-radius:13px; background:var(--rose-soft); color:#76545d; font-size:.82rem; }
-    @media(max-width:760px) { .detail-layout { grid-template-columns:1fr; gap:25px; } .detail-image { height:330px; } .product-detail-content { padding:35px 0 60px; } }
-
-    /* Footer */
-    .site-footer { padding: 45px 0 20px; background: #2d2022; color: #f7e9e8; }
-    .footer-main { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 45px; padding-bottom: 32px; }
-    .footer-brand { display: flex; align-items: center; gap: 11px; }
-    .footer-brand img { width: 48px; height: 48px; border: 2px solid #d7b879; border-radius: 50%; object-fit: cover; }
-    .footer-brand strong { font: 700 1.15rem 'Playfair Display',serif; }
-    .footer-about p { max-width: 330px; margin-top: 14px; color: #cbbabb; font-size: .84rem; }
-    .footer-col h3 { margin-bottom: 13px; color: #e7c992; font: 600 1.05rem 'Playfair Display',serif; }
-    .footer-links { display: grid; gap: 8px; color: #d6c5c6; font-size: .83rem; }
-    .footer-links a:hover { color: #fff; }
-    .footer-bottom { padding-top: 17px; border-top: 1px solid rgba(255,255,255,.12); color: #bba9aa; text-align: center; font-size: .75rem; }
-
-    /* Cart drawer */
-    .cart-overlay { position: fixed; inset: 0; z-index: 200; display: none; background: rgba(35,22,25,.42); backdrop-filter: blur(3px); }
-    .cart-overlay.open { display: block; }
-    .cart-drawer {
-      position: absolute; top: 0; right: 0; display: flex; flex-direction: column;
-      width: min(440px,100%); height: 100%; padding: 25px; background: #fffaf8;
-      box-shadow: -15px 0 45px rgba(0,0,0,.12); animation: drawerIn .25s ease;
-    }
-    @keyframes drawerIn { from { transform: translateX(30px); opacity: .5; } to { transform: translateX(0); opacity: 1; } }
-    .cart-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-    .cart-head h2 { font-size: 1.7rem; }
-    .icon-button { width: 39px; height: 39px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink); font-size: 1.1rem; }
-    .cart-items { flex: 1; overflow-y: auto; padding: 12px 0; }
-    .cart-empty { padding: 50px 10px; color: var(--muted); text-align: center; }
-    .cart-line { display: grid; grid-template-columns: 66px minmax(0,1fr) auto; align-items: start; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--line); }
-    .cart-thumb { width: 66px; height: 74px; border-radius: 12px; object-fit: contain; padding: 4px; background: #fff0f2; }
-    .cart-line h3 { font-size: .96rem; line-height: 1.3; }
-    .cart-line p { margin-top: 3px; color: #9b8586; font-size: .76rem; }
-    .qty-control { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
-    .qty-control button { width: 27px; height: 27px; border: 1px solid #ead8d8; border-radius: 50%; background: #fff; color: var(--ink); }
-    .qty-control button:disabled { cursor: not-allowed; opacity: .38; }
-    .qty-control span { min-width: 14px; text-align: center; font-size: .83rem; font-weight: 700; }
-    .remove-item { width: auto !important; height: auto !important; margin-left: 5px; padding: 4px 2px; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: #b05e70 !important; font-size: .74rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-    .cart-line-price { color: #9a7434; font-weight: 700; font-size: .88rem; white-space: nowrap; }
-    .cart-summary { max-height: 57vh; overflow-y: auto; padding-top: 15px; border-top: 1px solid var(--line); }
-    .checkout-fields { padding: 0 0 13px; }
-    .checkout-fields h3 { margin-bottom: 11px; font-size: 1.12rem; }
-    .checkout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
-    .checkout-field { min-width: 0; margin-bottom: 10px; }
-    .checkout-field.full { grid-column: 1 / -1; }
-    .checkout-field label { display: block; margin-bottom: 5px; color: #705c60; font-size: .73rem; font-weight: 700; }
-    .checkout-field input, .checkout-field select, .checkout-field textarea { width: 100%; min-height: 41px; padding: 9px 11px; border: 1px solid #eadedd; border-radius: 10px; outline: none; background: #fff; color: var(--ink); font: inherit; font-size: .8rem; }
-    .checkout-field textarea { min-height: 65px; resize: vertical; }
-    .checkout-field input:focus, .checkout-field select:focus, .checkout-field textarea:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(199,127,145,.11); }
-    .checkout-field [hidden] { display: none !important; }
-    .checkout-hint { margin: 0 0 13px; color: #9b8586; font-size: .7rem; line-height: 1.45; }
-    .total-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 1.05rem; font-weight: 700; }
-    .checkout-button { width: 100%; border: 0; border-radius: 13px; padding: 15px; background: #1fae63; color: #fff; font-weight: 700; }
-    .checkout-button:hover { background: #168b4e; }
-    .checkout-button:disabled { cursor: not-allowed; opacity: .45 !important; }
-    .clear-cart-button { width: 100%; margin-top: 8px; padding: 8px; border: 0; background: transparent; color: #a15e6e; font-size: .76rem; font-weight: 700; }
-    .clear-cart-button:hover { text-decoration: underline; }
-    .cart-note { margin-top: 7px; color: #9b8586; text-align: center; font-size: .7rem; }
-    .toast { position: fixed; left: 50%; bottom: 24px; z-index: 300; transform: translate(-50%,20px); opacity: 0; pointer-events: none; padding: 12px 18px; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: var(--shadow); font-size: .84rem; transition: .25s; }
-    .toast.show { transform: translate(-50%,0); opacity: 1; }
-
-    @media (max-width: 980px) {
-      .main-nav { gap: 0; }
-      .nav-link { padding: 10px 9px; font-size: .8rem; }
-      .product-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-      .product-image-wrap { height: 220px; }
-    }
-    @media (max-width: 760px) {
-      .container { width: min(100% - 30px,var(--max)); }
-      .header-inner { min-height: 72px; gap: 10px; }
-      .brand-logo { width: 46px; height: 46px; }
-      .brand-name { font-size: 1rem; }
-      .brand-tag { font-size: .52rem; letter-spacing: .12em; }
-      .menu-toggle { display: inline-grid; place-items: center; }
-      .main-nav {
-        position: absolute; top: calc(100% + 1px); left: 0; right: 0; display: none;
-        padding: 13px 18px 18px; border-bottom: 1px solid var(--line); background: rgba(255,250,247,.98);
-        box-shadow: 0 15px 25px rgba(40,25,28,.08);
-      }
-      .main-nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-      .nav-link { padding: 12px 14px; text-align: center; font-size: .88rem; }
-      .header-actions { margin-left: auto; }
-      .cart-button { padding: 11px 13px; font-size: .8rem; }
-      .hero { min-height: 545px; padding: 60px 18px; }
-      .hero-logo { width: 108px; height: 108px; }
-      .hero p { font-size: .92rem; }
-      .benefit-grid { grid-template-columns: 1fr; gap: 13px; }
-      .benefit { justify-content: flex-start; }
-      .home-products { padding: 60px 0; }
-      .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
-      .product-image-wrap { height: 190px; }
-      .product-info { padding: 12px; }
-      .product-info h3 { font-size: .98rem; }
-      .product-info p { font-size: .74rem; }
-      .product-bottom { align-items: flex-start; flex-direction: column; }
-      .add-button { width: 100%; }
-      .heading-row { align-items: flex-start; flex-direction: column; gap: 0; }
-      .story-panel { grid-template-columns: 1fr; }
-      .story-image { min-height: 260px; grid-row: 1; }
-      .story-copy { padding: 30px 25px 35px; }
-      .page-banner { padding: 48px 18px; }
-      .shop-content, .gallery-content, .about-content, .contact-content { padding: 48px 0 62px; }
-      .about-intro, .contact-layout { grid-template-columns: 1fr; gap: 27px; }
-      .about-photo { min-height: 290px; }
-      .about-values { grid-template-columns: 1fr; gap: 12px; margin-top: 35px; }
-      .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-      .gallery-item img { height: 210px; }
-      .contact-info, .contact-form { padding: 25px; }
-      .cart-drawer { padding: 18px; }
-      .cart-summary { max-height: 59vh; }
-      .cart-line { grid-template-columns: 56px minmax(0,1fr) auto; gap: 9px; }
-      .cart-thumb { width: 56px; height: 64px; }
-      .checkout-grid { grid-template-columns: 1fr 1fr; }
-      .footer-main { grid-template-columns: 1fr 1fr; gap: 28px; }
-      .footer-about { grid-column: 1/-1; }
-    }
-    @media (max-width: 420px) {
-      .brand-name { font-size: .9rem; }
-      .brand-tag { font-size: .46rem; }
-      .brand { gap: 8px; }
-      .header-actions { gap: 6px; }
-      .cart-button { padding: 10px 10px; }
-      .menu-toggle { width: 40px; height: 40px; }
-      .product-image-wrap { height: 165px; }
-      .gallery-item img { height: 170px; }
-      .form-row { grid-template-columns: 1fr; gap: 0; }
-      .checkout-grid { grid-template-columns: 1fr; }
-      .checkout-field.full { grid-column: auto; }
-      .footer-main { grid-template-columns: 1fr; }
-      .footer-about { grid-column: auto; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3ec">
+<meta name="description" content="Bliss & Bloom by Chavi — handcrafted cakes, gifts and sweet celebrations in Colombo, Sri Lanka.">
+<title>Bliss & Bloom by Chavi | Artisan Cakes & Gifts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24231f;--muted:#77746c;--cream:#f7f3ec;--paper:#fffefa;--line:#e8e1d5;--accent:#a75d48;--accent2:#d8a477;--green:#58705b;--shadow:0 18px 55px #33291b12;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.announcement{background:var(--ink);color:#f7eee3;text-align:center;padding:8px 12px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:20;background:#fffefaed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;min-width:210px}.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}.brand strong{font:700 20px var(--serif);letter-spacing:.02em;display:block}.brand small{font-size:9px;letter-spacing:.23em;color:var(--accent);text-transform:uppercase}
+nav{display:flex;align-items:center;gap:25px}nav a{font-size:12px;font-weight:700;color:#55534d}nav a:hover{color:var(--accent)}.head-actions{display:flex;align-items:center;gap:10px}.cart-btn,.menu-btn{border:0;background:var(--ink);color:white;border-radius:3px;padding:12px 16px;font-size:12px;font-weight:700}.cart-btn span{background:var(--accent2);color:#211e19;border-radius:50%;padding:2px 7px;margin-left:5px}.menu-btn{display:none}
+.hero{background:var(--cream);min-height:590px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;overflow:hidden}.hero-copy{padding:70px max(25px,calc((100vw - 1180px)/2)) 70px max(25px,calc((100vw - 1180px)/2));padding-right:35px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12}.hero h1{font-size:clamp(48px,6vw,78px);margin:17px 0 20px;letter-spacing:-.04em}.hero h1 em{color:var(--accent);font-weight:500}.hero p{max-width:460px;color:var(--muted);font-size:14px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:14px 22px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:white;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:.2s}.btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}.btn.light{background:transparent;color:var(--ink)}.btn.light:hover{color:white}.hero-image{height:590px;background:#e9dfd0 url('back1.png') center/cover no-repeat;position:relative}.hero-image:after{content:"";position:absolute;inset:18px;border:1px solid #fff9}
+.trust{background:#fff;border-bottom:1px solid var(--line)}.trust-inner{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}.trust-item{text-align:center;border-right:1px solid var(--line);font-size:11px;color:var(--muted)}.trust-item:last-child{border:0}.trust-item b{display:block;color:var(--ink);font:600 17px var(--serif);margin-bottom:3px}
+section.content{padding:82px 0}.section-head{text-align:center;max-width:620px;margin:0 auto 34px}.section-head h2{font-size:clamp(32px,4vw,48px);margin:12px 0}.section-head p{font-size:13px;color:var(--muted)}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:28px}.filter{border:1px solid var(--line);background:white;padding:9px 17px;font-size:11px;font-weight:700;color:var(--muted)}.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{border:1px solid var(--line);background:white;transition:.25s;cursor:pointer;min-width:0}.product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.product-img{height:250px;background:#f4eee5;position:relative;padding:12px}.product-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.tag{position:absolute;top:14px;left:14px;background:#fff;padding:5px 9px;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700}.product-body{padding:16px}.product-body h3{font-size:18px;margin:0 0 7px}.product-body p{font-size:11px;color:var(--muted);min-height:34px;margin:0}.product-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.price{font-size:13px;font-weight:700}.stock{font-size:10px;color:var(--green);margin-top:7px}.stock.low{color:#a16b25}.stock.out{color:#a34d4d}.add{border:0;background:var(--cream);color:var(--ink);padding:9px 11px;font-size:10px;font-weight:700}.add:disabled{opacity:.4;cursor:not-allowed}
+.story{background:var(--ink);color:white;display:grid;grid-template-columns:1fr 1fr;min-height:390px}.story-copy{padding:60px max(30px,calc((100vw - 1180px)/2)) 60px 50px;align-self:center}.story-copy h2{font-size:clamp(34px,4vw,50px);margin:13px 0}.story-copy p{color:#d0c9bd;font-size:13px;max-width:470px}.story-image{background:#e9dfd0 url('c1.jpeg') center/contain no-repeat}
+.banner{background:var(--cream);padding:60px 20px;text-align:center}.banner h1{font-size:clamp(36px,5vw,54px);margin:10px 0}.banner p{color:var(--muted);font-size:13px}.page{display:none}.page.active{display:block}
+.about-layout,.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-photo{min-height:420px;background:#eee5d9 url('c1.jpeg') center/contain no-repeat}.copy h2{font-size:40px;margin:12px 0}.copy p{font-size:13px;color:var(--muted)}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gallery img{width:100%;height:280px;object-fit:contain;background:#f5efe6;padding:10px}
+.field{margin-bottom:14px}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fffefa;border-radius:2px;outline:none;font-size:12px}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}.field textarea{min-height:90px;resize:vertical}
+.contact-card{background:var(--ink);color:white;padding:35px}.contact-card p{font-size:13px;color:#d1c9bd}.contact-card h2{font-size:35px}.contact-card a{color:#e6b48d}
+footer{background:#201f1b;color:white;padding:45px 0 20px}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px}.footer-grid p,.footer-grid a{font-size:11px;color:#c8c1b6}.footer-grid h3{font-size:17px;color:#e6b48d}.footer-links{display:grid;gap:8px}.copyright{text-align:center;border-top:1px solid #ffffff22;padding-top:17px;margin-top:30px;font-size:10px;color:#aaa398}
+.overlay{display:none;position:fixed;inset:0;background:#17151188;z-index:50}.overlay.open{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(510px,100%);background:var(--paper);display:flex;flex-direction:column;padding:22px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px}.drawer-head h2{margin:0;font-size:25px}.close{border:1px solid var(--line);background:white;width:35px;height:35px}.cart-items{padding:12px 0}.cart-row{display:grid;grid-template-columns:65px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-row img{width:65px;height:65px;object-fit:contain;background:#f4eee5}.cart-row h3{font-size:14px;margin:0 0 5px}.cart-row p{font-size:11px;color:var(--muted);margin:0}.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:white}.remove{border:0;background:none;color:var(--accent);font-size:10px}.checkout{border-top:1px solid var(--line);padding-top:14px}.checkout h3{font-size:22px;margin:8px 0 14px}.total{display:flex;justify-content:space-between;font-weight:700;padding:12px 0}.payment-options{display:grid;gap:9px}.payment-option{border:1px solid var(--line);background:#fff;padding:12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}.payment-option:has(input:checked){border-color:var(--accent);background:#fbf3ee}.payment-option b{font-size:12px;display:block}.payment-option small{font-size:10px;color:var(--muted);display:block;margin-top:3px}.bank-info{background:var(--cream);padding:12px;font-size:11px;margin:10px 0}.bank-info strong{display:block;margin-bottom:4px}.slip-note{font-size:10px;color:var(--muted);margin:7px 0}.checkout .btn{width:100%;margin-top:10px}.hint{font-size:10px;color:var(--muted);margin-top:10px}
+.detail{padding:55px 0}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}.detail-photo{background:#f4eee5;padding:20px}.detail-photo img{width:100%;height:470px;object-fit:contain}.detail-copy h1{font-size:42px;margin:10px 0}.detail-copy p{font-size:13px;color:var(--muted)}.detail-copy .price{font-size:22px;color:var(--accent)}.detail-copy .btn{margin-top:20px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 18px;font-size:12px;z-index:80;display:none}.toast.show{display:block}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}nav{gap:13px}.hero{min-height:500px}.hero-image{height:500px}.product-img{height:230px}}
+@media(max-width:680px){.wrap{width:min(100% - 28px,1180px)}.head{min-height:70px}.brand{min-width:0}.brand img{width:43px;height:43px}.brand strong{font-size:16px}.brand small{font-size:8px}.menu-btn{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.cart-btn{padding:11px 12px}.hero{grid-template-columns:1fr}.hero-copy{padding:55px 24px}.hero h1{font-size:54px}.hero-image{height:320px}.trust-inner{padding:15px 0}.trust-item{font-size:9px;padding:0 6px}.trust-item b{font-size:14px}section.content{padding:58px 0}.grid{gap:10px}.product-img{height:165px;padding:7px}.product-body{padding:11px}.product-body h3{font-size:15px}.product-body p{font-size:10px}.product-foot{align-items:flex-start;flex-direction:column}.add{width:100%}.story{grid-template-columns:1fr}.story-copy{padding:40px 25px}.story-image{min-height:270px}.about-layout,.contact-layout,.detail-grid{grid-template-columns:1fr;gap:25px}.about-photo{min-height:300px}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:180px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.detail-photo img{height:320px}.detail-copy h1{font-size:34px}}
+</style>
 </head>
 <body>
- 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+<div class="announcement">Handcrafted with love · Colombo, Sri Lanka · Please order cakes 2–3 days ahead</div>
+<header><div class="wrap head">
+<a class="brand" href="#home"><img src="logo.jpeg" alt="Bliss & Bloom logo" onerror="this.style.display='none'"><span><strong>BLISS & BLOOM</strong><small>BY CHAVI · MADE WITH LOVE</small></span></a>
+<nav id="nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">Our Story</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<div class="head-actions"><button class="cart-btn" onclick="openCart()">SHOP🛍️<span id="cartCount">0</span></button><button class="menu-btn" onclick="toggleMenu()">☰</button></div>
+</div></header>
 
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+<main>
+<section class="page active" id="page-home">
+<div class="hero"><div class="hero-copy"><span class="eyebrow">A little sweetness for every moment</span><h1>Made to be<br><em>remembered.</em></h1><p>Beautifully crafted cakes, thoughtful gifts and little details that turn your special moments into lasting memories.</p><div class="actions"><a class="btn" href="#shop">Explore the collection ↗</a><a class="btn light" href="#about">Our story</a></div></div><div class="hero-image" role="img" aria-label="Bliss and Bloom cake collection"></div></div>
+<div class="trust"><div class="wrap trust-inner"><div class="trust-item"><b>Made with care</b>Thoughtful handmade details</div><div class="trust-item"><b>Made to order</b>Fresh for your celebration</div><div class="trust-item"><b>Colombo, Sri Lanka</b>Delivery & collection options</div></div></div>
+<section class="content"><div class="wrap"><div class="section-head"><span class="eyebrow">The favourites</span><h2>Something lovely is baking</h2><p>Discover our cakes, gifts and little keepsakes, made to bring a smile.</p></div><div class="grid" id="featuredGrid"></div><div style="text-align:center;margin-top:30px"><a class="btn light" href="#shop">View all creations</a></div></div></section>
+<div class="story"><div class="story-copy"><span class="eyebrow" style="color:#e6b48d">A note from Chavi</span><h2>Every celebration deserves a little magic.</h2><p>At Bliss & Bloom, every creation is prepared with love and attention to detail. From a birthday cake to a thoughtful gift, we want every order to feel personal and memorable.</p><a class="btn" href="#about">Get to know us</a></div><div class="story-image"></div></div>
+</section>
+<section class="page" id="page-shop"><div class="banner"><span class="eyebrow">Our collection</span><h1>Shop the good things</h1><p>Find a sweet centrepiece or a thoughtful little surprise.</p></div><section class="content"><div class="wrap"><div class="filters"><button class="filter active" data-filter="all">All creations</button><button class="filter" data-filter="Cake">Cakes</button><button class="filter" data-filter="Gift">Gifts</button><button class="filter" data-filter="Crystal">Crystals</button></div><div class="grid" id="shopGrid"></div></div></section></section>
+<section class="page" id="page-product"><div class="wrap detail" id="detailContent"></div></section>
+<section class="page" id="page-about"><div class="banner"><span class="eyebrow">Our story</span><h1>Made with love, always.</h1><p>A little business built around thoughtful creations and happy celebrations.</p></div><section class="content"><div class="wrap about-layout"><div class="about-photo"></div><div class="copy"><span class="eyebrow">Bliss & Bloom by Chavi</span><h2>Little details.<br>Big feelings.</h2><p>We believe the best gifts are the ones that make people feel seen and celebrated. Bliss & Bloom brings together handcrafted cakes, thoughtful gifts and crystal creations for birthdays, anniversaries and all the moments worth remembering.</p><p>Every order is handled with care. For custom designs, flavours or special requests, get in touch with us before placing your order.</p><a class="btn" href="#contact">Let's talk</a></div></div></section></section>
+<section class="page" id="page-gallery"><div class="banner"><span class="eyebrow">A little inspiration</span><h1>The gallery</h1><p>A glimpse of the creations from Bliss & Bloom.</p></div><section class="content"><div class="wrap gallery" id="galleryGrid"></div></section></section>
+<section class="page" id="page-contact"><div class="banner"><span class="eyebrow">We'd love to hear from you</span><h1>Let's make it special.</h1><p>Questions, custom cakes or a little something made just for you.</p></div><section class="content"><div class="wrap contact-layout"><div class="contact-card"><span class="eyebrow" style="color:#e6b48d">Get in touch</span><h2>Let's create something lovely.</h2><p>For custom cake designs, gift enquiries and order updates, message us directly.</p><p>📍 Colombo, Sri Lanka</p><p>💬 WhatsApp: <a href="https://wa.me/94721937205" target="_blank" rel="noopener">+94 72 193 7205</a></p><p>⏳ Please place cake orders 2–3 days in advance.</p></div><form class="admin" onsubmit="contactWhatsApp(event)"><h2 style="margin-top:0">Send an enquiry</h2><div class="field"><label>Your name</label><input id="contactName" required></div><div class="field"><label>Phone number</label><input id="contactPhone" type="tel" required></div><div class="field"><label>How can we help?</label><textarea id="contactMessage" required></textarea></div><button class="btn" type="submit">Send via WhatsApp ↗</button></form></div></section></section>
 
-  import {
-    getStorage,
-    ref,
-    uploadBytes,
-    getDownloadURL
-  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+</main>
+<footer><div class="wrap"><div class="footer-grid"><div><h3>BLISS & BLOOM BY CHAVI</h3><p>Handcrafted cakes, thoughtful gifts and crystal creations for your sweetest moments.</p></div><div><h3>Explore</h3><div class="footer-links"><a href="#shop">Shop</a><a href="#about">Our story</a><a href="#gallery">Gallery</a></div></div><div><h3>Find us</h3><div class="footer-links"><span>Colombo, Sri Lanka</span><a href="https://wa.me/94721937205" target="_blank" rel="noopener">WhatsApp us</a><span>Pre-order 2–3 days ahead</span></div></div></div><div class="copyright">© <span id="year"></span> Bliss & Bloom by Chavi. Made with love.</div></div></footer>
 
-  import {
-    getAuth,
-    signInAnonymously
-  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-  const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "bliss-and-bloom-40bba.firebaseapp.com",
-    projectId: "bliss-and-bloom-40bba",
-    storageBucket: "bliss-and-bloom-40bba.firebasestorage.app",
-    messagingSenderId: "198370936222",
-    appId: "1:198370936222:web:68b34608cb807a8fb8c28f",
-    measurementId: "G-TSRY8T8LDT"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const storage = getStorage(app);
-  const auth = getAuth(app);
-
-  const authReady = signInAnonymously(auth);
-
-  window.bbFirebase = {
-    db,
-    storage,
-    auth,
-    collection,
-    addDoc,
-    serverTimestamp,
-    ref,
-    uploadBytes,
-    getDownloadURL,
-    authReady
-  };
-
-  console.log("Bliss & Bloom Firebase initialized!");
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Your bag</h2><button class="close" onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="checkout"><div class="total"><span>Order total</span><span id="cartTotal">Rs. 0</span></div><h3>Checkout details</h3><form id="checkoutForm" onsubmit="submitOrder(event)">
+<div class="field"><label>Full name *</label><input id="buyerName" required autocomplete="name"></div><div class="field"><label>Contact number *</label><input id="buyerPhone" type="tel" required autocomplete="tel"></div><div class="field"><label>Required date *</label><input id="needDate" type="date" required></div><div class="field"><label>Occasion</label><select id="occasion"><option>Birthday</option><option>Anniversary</option><option>Wedding</option><option>Baby Shower</option><option>Thank You</option><option>Other</option></select></div><div class="field"><label>Delivery or collection *</label><select id="fulfilment" required onchange="toggleAddress()"><option value="">Choose one</option><option>Delivery</option><option>Self pickup</option></select></div><div class="field" id="addressField" hidden><label>Delivery address *</label><textarea id="buyerAddress"></textarea></div><div class="field"><label>Special requests / cake design / message</label><textarea id="notes" placeholder="Flavour, colours, writing on cake, gift message..."></textarea></div>
+<label style="font-size:11px;font-weight:700;display:block;margin:12px 0 8px">Choose payment method *</label><div class="payment-options">
+<label class="payment-option"><input type="radio" name="payment" value="Bank Transfer" onchange="togglePayment()" required><span><b>Bank Transfer</b><small>Transfer to our bank account and provide your payment slip.</small></span></label>
+<label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery" onchange="togglePayment()"><span><b>Cash on Delivery</b><small>Pay in cash when your delivery arrives. Subject to confirmation.</small></span></label>
+<label class="payment-option"><input type="radio" name="payment" value="Cash on Pickup" onchange="togglePayment()"><span><b>Cash on Pickup</b><small>Pay in cash when collecting your order.</small></span></label>
+</div>
+<div id="bankTransferFields" hidden><div class="bank-info"><strong>Bank transfer details</strong><span id="bankDetails">Please contact us on WhatsApp to receive the bank account details.</span><p class="hint">Replace this text in the code with your verified bank name, account name, account number and branch.</p></div><div class="field"><label>Upload payment slip *</label><input id="paymentSlip" type="file" accept="image/*,.pdf"><p class="slip-note">Choose a screenshot/photo/PDF of your transfer slip. Your browser will keep the selected file ready; you must attach it manually in WhatsApp when the chat opens.</p><div id="slipName" class="hint"></div></div></div>
+<button class="btn" id="submitOrderBtn" type="submit">Continue order on WhatsApp ↗</button><p class="hint">Your order is not confirmed until Bliss & Bloom replies. Delivery charges and availability will be confirmed separately.</p></form></div></aside></div>
+<div class="toast" id="toast"></div>
+<script>
+const WHATSAPP_NUMBER='94721937205';
+const ADMIN_PASSWORD='2468'; // Change this before publishing.
+const BANK_DETAILS='Please contact us on WhatsApp to receive the bank account details.'; // Add verified bank details here.
+const STORAGE_KEY='blissBloomRedesignProducts_v1';
+const defaultProducts=[
+{id:1,name:'Pink Rose Birthday Cake 1kg',cat:'Cake',price:4200,stock:10,desc:'Vanilla sponge with buttercream roses',img:'c1.jpeg'},
+{id:2,name:'Chocolate Drip Cake 1kg',cat:'Cake',price:4500,stock:10,desc:'Rich chocolate with a golden touch',img:'c2.jpeg'},
+{id:3,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'c3.jpeg'},
+{id:4,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'c4.jpeg'},
+{id:5,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'c5.jpeg'},
+{id:6,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'c6.jpeg'},
+{id:7,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'c7.jpeg'},
+{id:8,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'c8.jpeg'},
+{id:9,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'c9.jpeg'},
+{id:10,name:'Surprise Gift Box',cat:'Gift',price:3500,stock:10,desc:'Chocolates, mini cake and a card',img:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=700'},
+{id:11,name:'Rose Gift Hamper',cat:'Gift',price:5500,stock:10,desc:'Flowers, chocolates and a thoughtful gift',img:'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700'},
+{id:12,name:'Rose Quartz Crystal Bracelet',cat:'Crystal',price:2800,stock:10,desc:'A delicate crystal bracelet',img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700'},
+{id:13,name:'Amethyst Crystal Cluster',cat:'Crystal',price:4900,stock:10,desc:'A beautiful crystal creation',img:'https://images.unsplash.com/photo-1596430650638-8a1b0f2a1a0b?w=700'},
+{id:14,name:'Crystal + Cake Combo',cat:'Gift',price:6800,stock:0,desc:'Mini cake, crystal and card',img:'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=700'}];
+let products=loadProducts(),cart=new Map(),activeFilter='all';
+function loadProducts(){try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY));if(Array.isArray(p))return p}catch(e){}return defaultProducts.map(x=>({...x}))}
+function saveProducts(){localStorage.setItem(STORAGE_KEY,JSON.stringify(products));renderAll()}
+function money(n){return 'Rs. '+Number(n||0).toLocaleString('en-US')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stockText(p){return p.stock<=0?'<div class="stock out">● Out of stock</div>':p.stock<=3?`<div class="stock low">● Only ${p.stock} left</div>`:`<div class="stock">● In stock (${p.stock})</div>`}
+function card(p){return `<article class="product" onclick="openProduct(${p.id})"><div class="product-img"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><span class="tag">${esc(p.cat)}</span></div><div class="product-body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${stockText(p)}<div class="product-foot"><span class="price">${money(p.price)}</span><button class="add" onclick="event.stopPropagation();addToCart(${p.id})" ${p.stock<=0?'disabled':''}>${p.stock<=0?'Unavailable':'Add +'}</button></div></div></article>`}
+function renderAll(){document.getElementById('featuredGrid').innerHTML=products.slice(0,4).map(card).join('');const shown=products.filter(p=>activeFilter==='all'||p.cat===activeFilter);document.getElementById('shopGrid').innerHTML=shown.length?shown.map(card).join(''):'<p>No products in this category yet.</p>';document.getElementById('galleryGrid').innerHTML=products.filter(p=>p.cat==='Cake').map(p=>`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`).join('');renderCart()}
+function navigate(){let page=(location.hash||'#home').slice(1).split('?')[0];document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page));document.getElementById('nav').classList.remove('open');if(page==='product'){const id=Number(new URLSearchParams(location.hash.split('?')[1]||'').get('id'));const p=products.find(x=>x.id===id);if(p)renderDetail(p);else location.hash='#shop'}window.scrollTo(0,0)}
+window.addEventListener('hashchange',navigate);
+function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAll()}));
+function openProduct(id){location.hash='#product?id='+id}
+function renderDetail(p){document.getElementById('detailContent').innerHTML=`<a href="#shop" class="eyebrow">← Back to collection</a><div class="detail-grid" style="margin-top:25px"><div class="detail-photo"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div><div class="detail-copy"><span class="eyebrow">${esc(p.cat)}</span><h1>${esc(p.name)}</h1><div class="price">${money(p.price)}</div><p>${esc(p.desc)}. Thoughtfully prepared by Bliss & Bloom by Chavi. Contact us for custom options and availability.</p>${stockText(p)}<p><b>Available quantity:</b> ${p.stock}</p><button class="btn" onclick="addToCart(${p.id})" ${p.stock<=0?'disabled':''}>Add to bag</button></div></div>`}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p||p.stock<=0){toast('This item is currently out of stock.');return}const old=cart.get(id)?.qty||0;if(old+1>p.stock){toast('No more stock available.');return}cart.set(id,{p,qty:old+1});renderCart();toast('Added to your bag.')}
+function renderCart(){const rows=[...cart.values()];document.getElementById('cartCount').textContent=rows.reduce((s,x)=>s+x.qty,0);document.getElementById('cartTotal').textContent=money(rows.reduce((s,x)=>s+x.p.price*x.qty,0));document.getElementById('cartItems').innerHTML=rows.length?rows.map(({p,qty})=>`<div class="cart-row"><img src="${esc(p.img)}" alt=""><div><h3>${esc(p.name)}</h3><p>${money(p.price)} each</p><div class="qty"><button type="button" onclick="changeQty(${p.id},-1)">−</button><b>${qty}</b><button type="button" onclick="changeQty(${p.id},1)" ${qty>=p.stock?'disabled':''}>+</button><button class="remove" type="button" onclick="removeItem(${p.id})">Remove</button></div></div><b>${money(p.price*qty)}</b></div>`).join(''):'<p class="hint">Your bag is empty. Add something lovely from our collection.</p>'}
+function changeQty(id,d){const e=cart.get(id);if(!e)return;const n=e.qty+d;if(n<1)return;if(n>e.p.stock){toast('Only '+e.p.stock+' available.');return}e.qty=n;renderCart()}
+function removeItem(id){cart.delete(id);renderCart()}
+function openCart(){document.getElementById('cartOverlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.body.style.overflow=''}
+function toggleAddress(){const yes=document.getElementById('fulfilment').value==='Delivery';document.getElementById('addressField').hidden=!yes;document.getElementById('buyerAddress').required=yes}
+function togglePayment(){const bank=document.querySelector('input[name="payment"]:checked')?.value==='Bank Transfer';document.getElementById('bankTransferFields').hidden=!bank;document.getElementById('paymentSlip').required=bank}
+document.getElementById('paymentSlip').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('slipName').textContent=f?`Selected: ${f.name} (${Math.round(f.size/1024)} KB)`:'';if(f&&f.size>8*1024*1024){alert('Please select a file smaller than 8 MB.');e.target.value='';document.getElementById('slipName').textContent=''}});
+document.getElementById('needDate').min=new Date().toISOString().split('T')[0];
+function submitOrder(e){e.preventDefault();if(!cart.size){toast('Your bag is empty.');return}const form=document.getElementById('checkoutForm');if(!form.reportValidity())return;const payment=document.querySelector('input[name="payment"]:checked')?.value;if(!payment){toast('Please choose a payment method.');return}const slip=document.getElementById('paymentSlip').files[0];if(payment==='Bank Transfer'&&!slip){toast('Please select your payment slip.');return}
+const rows=[...cart.values()];const total=rows.reduce((s,x)=>s+x.p.price*x.qty,0);const lines=rows.map(x=>`• ${x.p.name} × ${x.qty} — ${money(x.p.price*x.qty)}`).join('\n');const msg=`🌸 *NEW ORDER — BLISS & BLOOM BY CHAVI*\n\n*Items*\n${lines}\n\n*Total:* ${money(total)}\n\n*Customer:* ${document.getElementById('buyerName').value.trim()}\n*Phone:* ${document.getElementById('buyerPhone').value.trim()}\n*Required date:* ${document.getElementById('needDate').value}\n*Occasion:* ${document.getElementById('occasion').value}\n*Fulfilment:* ${document.getElementById('fulfilment').value}\n*Address:* ${document.getElementById('buyerAddress').value.trim()||'Not applicable'}\n*Payment method:* ${payment}\n*Special requests:* ${document.getElementById('notes').value.trim()||'None'}\n${slip?`\n*Payment slip selected:* ${slip.name}\nPlease attach the selected payment slip file in this WhatsApp chat.`:''}\n\nPlease confirm availability, delivery charges and order details. Thank you!`;
+const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);window.open(url,'_blank','noopener,noreferrer');if(slip){toast('WhatsApp opened. Please attach the selected slip file in the chat.')}else{toast('WhatsApp opened to send your order.')} }
+function contactWhatsApp(e){e.preventDefault();const msg=`Hello Bliss & Bloom! My name is ${document.getElementById('contactName').value}. Phone: ${document.getElementById('contactPhone').value}. Enquiry: ${document.getElementById('contactMessage').value}`;window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener')}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+document.getElementById('bankDetails').textContent=BANK_DETAILS;document.getElementById('year').textContent=new Date().getFullYear();renderAll();navigate();
 </script>
-
-
-<header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="Bliss and Bloom home">
-        <img class="brand-logo" src="logo.jpeg" alt="Bliss & Bloom logo">
-        <span class="brand-copy">
-          <span class="brand-name">BLISS &amp; BLOOM</span>
-          <span class="brand-tag">BY CHAVI · MADE WITH LOVE</span>
-        </span>
-      </a>
-
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a class="nav-link active" href="#home" data-page-link="home">Home</a>
-        <a class="nav-link" href="#shop" data-page-link="shop">Shop</a>
-        <a class="nav-link" href="#about" data-page-link="about">About Us</a>
-        <a class="nav-link" href="#gallery" data-page-link="gallery">Gallery</a>
-        <a class="nav-link" href="#contact" data-page-link="contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="cart-button" type="button" id="openCartButton" aria-label="Open shopping cart">🛍 Cart <span class="cart-count" id="cartCount">0</span></button>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- HOME PAGE -->
-    <section class="page active" id="page-home" data-page="home">
-      <section class="hero">
-        <div class="hero-content">
-          <img class="hero-logo" src="logo.jpeg" alt="Bliss & Bloom by Chavi">
-          <span class="eyebrow">A little happiness, handmade</span>
-          <h1>Made With Love,<br><em>Just For You.</em></h1>
-          <p>Thoughtful cakes, beautiful gifts and unique crystal creations — made to add a little extra magic to your special moments.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#shop">Explore Our Shop <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#contact">Create a Custom Order</a>
-          </div>
-          <div class="hero-pills">
-            <span>🎂 Handmade Cakes</span>
-            <span>🎁 Thoughtful Gifts</span>
-            <span>🔮 Crystal Creations</span>
-            <span>✨ Custom Orders</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="benefits">
-        <div class="container benefit-grid">
-          <div class="benefit"><span class="benefit-icon">♡</span><span>Made with love and care</span></div>
-          <div class="benefit"><span class="benefit-icon">✿</span><span>Custom designs for your moments</span></div>
-          <div class="benefit"><span class="benefit-icon">🎀</span><span>Pre-orders welcome</span></div>
-        </div>
-      </section>
-
-      <section class="home-products container">
-        <div class="heading-row">
-          <div class="section-heading">
-            <span class="eyebrow">A few customer favourites</span>
-            <h2>Made to make you smile.</h2>
-            <p>Explore a selection of our cakes, gifts and crystal creations.</p>
-          </div>
-          <a class="btn btn-outline" href="#shop">View All Products →</a>
-        </div>
-        <div class="product-grid" id="featuredGrid"></div>
-      </section>
-
-      <section class="home-story container">
-        <div class="story-panel">
-          <div class="story-copy">
-            <span class="eyebrow">The heart behind the details</span>
-            <h2>Little details.<br>Big happy moments.</h2>
-            <p>Every cake, gift and crystal creation is prepared with love. Share your idea with us and let’s make something special for your birthday, anniversary, baby shower or any day worth celebrating.</p>
-            <a class="btn btn-gold" href="#about">Get to Know Us →</a>
-          </div>
-          <div class="story-image" role="img" aria-label="A handmade cake from Bliss and Bloom"></div>
-        </div>
-      </section>
-    </section>
-
-    <!-- SHOP PAGE -->
-    <section class="page" id="page-shop" data-page="shop">
-      <div class="page-banner">
-        <span class="eyebrow">Find something lovely</span>
-        <h1>Our Little Shop</h1>
-        <p>Choose a favourite, add it to your cart and send your order directly to us on WhatsApp.</p>
-      </div>
-      <div class="container shop-content">
-        <div class="filter-row" aria-label="Filter products">
-          <button class="filter-button active" type="button" data-filter="all">All Products</button>
-          <button class="filter-button" type="button" data-filter="Cake">🎂 Cakes</button>
-          <button class="filter-button" type="button" data-filter="Gift">🎁 Gifts</button>
-          <button class="filter-button" type="button" data-filter="Crystal">🔮 Crystal Creations</button>
-        </div>
-        <div class="product-grid" id="shopGrid"></div>
-      </div>
-    </section>
-
-    <!-- INDIVIDUAL PRODUCT DETAILS PAGE -->
-    <section class="page" id="page-product" data-page="product">
-      <div class="container product-detail-content">
-        <a class="detail-back" href="#shop">← Back to Shop</a>
-        <div id="productDetail"></div>
-      </div>
-    </section>
-
-    <!-- ABOUT PAGE -->
-    <section class="page" id="page-about" data-page="about">
-      <div class="page-banner">
-        <span class="eyebrow">A little about our world</span>
-        <h1>Made with Heart</h1>
-        <p>Welcome to Bliss &amp; Bloom by Chavi, where thoughtful creations are made for meaningful moments.</p>
-      </div>
-      <div class="container about-content">
-        <div class="about-intro">
-          <div class="about-photo" role="img" aria-label="A cake creation by Bliss and Bloom"></div>
-          <div class="about-text">
-            <span class="eyebrow">Bliss &amp; Bloom by Chavi</span>
-            <h2>Every creation tells a little story.</h2>
-            <p>We believe the sweetest memories are made from thoughtful details. From cakes and gifts to crystal creations, each piece is prepared to bring a little happiness to someone special.</p>
-            <p>Have a colour, theme or design in mind? Tell us what you’re dreaming of. We welcome custom orders for birthdays, anniversaries, baby showers and other special occasions.</p>
-            <p><strong>Based in Colombo, Sri Lanka.</strong> Please place pre-orders 2–3 days in advance.</p>
-            <a class="btn btn-primary" href="#contact" style="margin-top:22px">Talk About Your Idea →</a>
-          </div>
-        </div>
-        <div class="about-values">
-          <article class="value-card"><span>♡</span><h3>Made with Love</h3><p>Care and attention go into every detail of our creations.</p></article>
-          <article class="value-card"><span>✿</span><h3>Thoughtful Details</h3><p>We love making pieces that feel personal and meaningful.</p></article>
-          <article class="value-card"><span>✨</span><h3>Made for Your Moment</h3><p>Share your idea and let us help you celebrate in your own style.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- GALLERY PAGE -->
-    <section class="page" id="page-gallery" data-page="gallery">
-      <div class="page-banner">
-        <span class="eyebrow">A little inspiration</span>
-        <h1>Our Gallery</h1>
-        <p>A peek at the cakes and creations available at Bliss &amp; Bloom by Chavi.</p>
-      </div>
-      <div class="container gallery-content">
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </section>
-
-    <!-- CONTACT PAGE -->
-    <section class="page" id="page-contact" data-page="contact">
-      <div class="page-banner">
-        <span class="eyebrow">We would love to hear from you</span>
-        <h1>Let’s Make It Special</h1>
-        <p>Have a question or a custom idea? Send us a message and let’s talk about it.</p>
-      </div>
-      <div class="container contact-content">
-        <div class="contact-layout">
-          <div class="contact-info">
-            <span class="eyebrow">Say hello</span>
-            <h2>Let’s create something lovely.</h2>
-            <p>Reach out to ask about products, availability or a custom order.</p>
-            <div class="contact-detail"><span>📍</span><div><strong>Location</strong><br>Colombo, Sri Lanka</div></div>
-            <div class="contact-detail"><span>⏰</span><div><strong>Pre-orders</strong><br>Please order 2–3 days in advance</div></div>
-            <div class="contact-detail"><span>💬</span><div><strong>WhatsApp</strong><br>Message us about your order</div></div>
-          </div>
-          <form class="contact-form" id="contactForm">
-            <h2>Send us a message</h2>
-            <div class="form-row">
-              <div class="field"><label for="customerName">Your Name</label><input id="customerName" name="name" type="text" placeholder="Enter your name" required></div>
-              <div class="field"><label for="customerPhone">Phone Number</label><input id="customerPhone" name="phone" type="tel" placeholder="Your phone number"></div>
-            </div>
-            <div class="field"><label for="customerMessage">Your Message</label><textarea id="customerMessage" name="message" placeholder="Tell us what you have in mind..." required></textarea></div>
-            <button class="btn btn-primary" type="submit">Send via WhatsApp <span aria-hidden="true">→</span></button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-main">
-        <div class="footer-about">
-          <div class="footer-brand"><img src="logo.jpeg" alt=""><strong>BLISS &amp; BLOOM</strong></div>
-          <p>Cakes, gifts and crystal creations made with love for your special moments.</p>
-        </div>
-        <div class="footer-col">
-          <h3>Explore</h3>
-          <div class="footer-links">
-            <a href="#home">Home</a><a href="#shop">Shop Products</a><a href="#about">About Us</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h3>Need a little help?</h3>
-          <div class="footer-links">
-            <a href="#contact">Custom Orders</a><a href="#contact">Product Enquiries</a><span>Colombo, Sri Lanka</span><span>Pre-order 2–3 days before</span>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">© <span id="currentYear"></span> Bliss &amp; Bloom by Chavi. Made with love.</div>
-    </div>
-  </footer>
-
-  <!-- Shopping cart -->
-  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
-    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-      <div class="cart-head">
-        <h2 id="cartTitle">Your Basket ♡</h2>
-        <button class="icon-button" id="closeCartButton" type="button" aria-label="Close cart">✕</button>
-      </div>
-      <div class="cart-items" id="cartItems"></div>
-      <div class="cart-summary">
-        <form class="checkout-fields" id="checkoutForm" novalidate>
-          <h3>Order &amp; Delivery Details</h3>
-          <div class="checkout-grid">
-            <div class="checkout-field">
-              <label for="orderCustomerName">Your name *</label>
-              <input id="orderCustomerName" name="customerName" type="text" placeholder="Full name" autocomplete="name" required>
-            </div>
-            <div class="checkout-field">
-              <label for="orderCustomerPhone">Contact number *</label>
-              <input id="orderCustomerPhone" name="customerPhone" type="tel" placeholder="07X XXX XXXX" autocomplete="tel" required>
-            </div>
-            <div class="checkout-field">
-              <label for="orderDate">Needed date *</label>
-              <input id="orderDate" name="orderDate" type="date" required>
-            </div>
-            <div class="checkout-field">
-              <label for="orderOccasion">Occasion</label>
-              <select id="orderOccasion" name="occasion">
-                <option value="Not specified">Select occasion</option>
-                <option>Birthday</option>
-                <option>Anniversary</option>
-                <option>Wedding</option>
-                <option>Baby Shower</option>
-                <option>Thank You</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="checkout-field full">
-              <label for="orderFulfilment">Delivery or pickup *</label>
-              <select id="orderFulfilment" name="fulfilment" required>
-                <option value="" selected disabled>Please select</option>
-                <option value="Delivery">Delivery</option>
-                <option value="Self pickup">Self pickup</option>
-              </select>
-            </div>
-            <div class="checkout-field full" id="deliveryAddressField" hidden>
-              <label for="orderAddress">Delivery address *</label>
-              <textarea id="orderAddress" name="address" placeholder="House number, street, area and city" autocomplete="street-address"></textarea>
-            </div>
-            <div class="checkout-field full">
-              <label for="orderSpecialNotes">Cake design / gift message / special requests</label>
-              <textarea id="orderSpecialNotes" name="specialNotes" placeholder="Cake flavour, colour theme, writing on the cake, gift card message or any special requests..."></textarea>
-            </div>
-          </div>
-          <p class="checkout-hint">Please order cakes and customised gifts 2–3 days in advance. Delivery charges and availability will be confirmed with you on WhatsApp.</p>
-        </form>
-        <div class="total-row"><span>Product total</span><span id="cartTotal">Rs. 0</span></div>
-        <button class="checkout-button" id="checkoutButton" type="button">Send Order via WhatsApp ↗</button>
-        <button class="clear-cart-button" id="clearCartButton" type="button">Clear entire basket</button>
-        <p class="cart-note">Your order is confirmed only after we reply to you.</p>
-      </div>
-    </aside>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    // Update this number to your real WhatsApp number in international format.
-    // Example for Sri Lanka: 947XXXXXXXX (do not include + or spaces).
-    const WHATSAPP_NUMBER = '94721937205';
-
-    const products = [
-      { id: 1, name: 'Pink Rose Birthday Cake 1kg', cat: 'Cake', price: 4200, stock: 5, desc: 'Vanilla + Buttercream Roses', img: 'c1.jpeg' },
-      { id: 2, name: 'Chocolate Drip Cake 1kg', cat: 'Cake', price: 4500, stock: 4, desc: 'Rich Chocolate + Gold Touch', img: 'c2.jpeg' },
-      { id: 3, name: 'Cupcake Box - 6pcs', cat: 'Cake', price: 2100, stock: 12, desc: 'Assorted Flavours', img: 'c3.jpeg' },
-      { id: 4, name: 'Cupcake Box - 6pcs', cat: 'Cake', price: 2100, stock: 10, desc: 'Assorted Flavours', img: 'c4.jpeg' },
-      { id: 5, name: 'Cupcake Box - 6pcs', cat: 'Cake', price: 2100, stock: 8, desc: 'Assorted Flavours', img: 'c5.jpeg' },
-      { id: 6, name: 'Cupcake Box - 6pcs', cat: 'Cake', price: 2100, stock: 8, desc: 'Assorted Flavours', img: 'c6.jpeg' },
-      { id: 7, name: 'Cupcake Box - 6pcs', cat: 'Cake', price: 2100, stock: 6, desc: 'Assorted Flavours', img: 'c7.jpeg' },
-      { id: 8, name: 'Cupcake Box - 6pcs', cat: 'Cake', price: 2100, stock: 6, desc: 'Assorted Flavours', img: 'c8.jpeg' },
-      { id: 9, name: 'Cupcake Box - 6pcs', cat: 'Cake', price: 2100, stock: 5, desc: 'Assorted Flavours', img: 'c9.jpeg' },
-      { id: 10, name: 'Surprise Gift Box', cat: 'Gift', price: 3500, stock: 7, desc: 'Chocolates + Mini Cake + Card', img: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=700' },
-      { id: 11, name: 'Rose Gift Hamper', cat: 'Gift', price: 5500, stock: 5, desc: 'Flowers + Chocolates + Gift', img: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700' },
-      { id: 12, name: 'Rose Quartz Crystal Bracelet', cat: 'Crystal', price: 2800, stock: 9, desc: 'A delicate crystal bracelet', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700' },
-      { id: 13, name: 'Amethyst Crystal Cluster', cat: 'Crystal', price: 4900, stock: 3, desc: 'A beautiful crystal creation', img: 'https://images.unsplash.com/photo-1596430650638-8a1b0f2a1a0b?w=700' },
-      { id: 14, name: 'Crystal + Cake Combo', cat: 'Gift', price: 6800, stock: 4, desc: 'Mini Cake + Crystal + Card', img: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=700' }
-    ];
-
-    const cart = new Map();
-    let activeFilter = 'all';
-    let toastTimer;
-
-    const money = value => `Rs. ${Number(value).toLocaleString('en-US')}`;
-    const categoryLabel = category => ({ Cake: '🎂 Cake', Gift: '🎁 Gift', Crystal: '🔮 Crystal' }[category] || category);
-
-    function stockLabel(product) {
-      if (product.stock <= 0) return '<span class="stock-pill out"><i class="stock-dot"></i> Out of Stock</span>';
-      if (product.stock <= 3) return `<span class="stock-pill low"><i class="stock-dot"></i> Only ${product.stock} left</span>`;
-      return `<span class="stock-pill"><i class="stock-dot"></i> In Stock (${product.stock})</span>`;
-    }
-
-    function productCard(product) {
-      return `
-        <article class="product-card" data-open-product="${product.id}" tabindex="0" role="link" aria-label="View ${product.name} details">
-          <div class="product-image-wrap">
-            <img class="product-image" src="${product.img}" alt="${product.name}" loading="lazy" onerror="this.style.opacity='.25';this.alt='Product image unavailable';">
-            <span class="product-category">${categoryLabel(product.cat)}</span>
-          </div>
-          <div class="product-info">
-            <h3>${product.name}</h3><p>${product.desc}</p>${stockLabel(product)}
-            <div class="product-bottom">
-              <span class="price">${money(product.price)}</span>
-              <button class="add-button" type="button" data-add-to-cart="${product.id}" ${product.stock <= 0 ? 'disabled' : ''}>${product.stock <= 0 ? 'Unavailable' : 'Add to Cart +'}</button>
-            </div>
-            <small style="display:block;margin-top:9px;color:#a18b8d;font-size:.7rem">View product details →</small>
-          </div>
-        </article>`;
-    }
-
-    function openProduct(productId) {
-      const product = products.find(item => item.id === Number(productId));
-      if (!product) { location.hash = '#shop'; return; }
-      location.hash = `#product?id=${product.id}`;
-      renderProductDetail(product);
-    }
-
-    let detailQuantity = 1;
-    function renderProductDetail(product) {
-      detailQuantity = 1;
-      document.getElementById('productDetail').innerHTML = `
-        <div class="detail-layout">
-          <div class="detail-image-panel"><img class="detail-image" src="${product.img}" alt="${product.name}" onerror="this.alt='Product image unavailable'"></div>
-          <div class="detail-info">
-            <span class="eyebrow">${categoryLabel(product.cat)}</span>
-            <h1>${product.name}</h1><div class="detail-price">${money(product.price)}</div>
-            <p class="detail-description">${product.desc}. Thoughtfully prepared by Bliss & Bloom by Chavi. Contact us for custom options and availability.</p>
-            <div class="detail-meta">
-              <div class="detail-meta-row"><span>Availability</span><strong>${product.stock > 0 ? 'In Stock' : 'Out of Stock'}</strong></div>
-              <div class="detail-meta-row"><span>Available quantity</span><strong>${product.stock}</strong></div>
-              <div class="detail-meta-row"><span>Category</span><strong>${product.cat}</strong></div>
-              <div class="detail-meta-row"><span>Product ID</span><strong>BB-${String(product.id).padStart(4,'0')}</strong></div>
-            </div>
-            <label style="font-weight:700;font-size:.85rem">Select quantity</label>
-            <div class="detail-qty"><button type="button" id="detailMinus">−</button><strong id="detailQuantity">1</strong><button type="button" id="detailPlus">+</button></div>
-            <button class="detail-add" id="detailAdd" type="button" ${product.stock <= 0 ? 'disabled' : ''}>${product.stock <= 0 ? 'Currently Out of Stock' : 'Add to Basket · '+money(product.price)}</button>
-            <div class="payment-note"><strong>Ordering & Payment</strong><br>Send your order through WhatsApp. We will confirm availability, delivery charges and payment instructions directly with you. Your order is confirmed after our reply.</div>
-          </div>
-        </div>`;
-      const update=()=> {
-        document.getElementById('detailQuantity').textContent=detailQuantity;
-        document.getElementById('detailAdd').textContent=`Add to Basket · ${money(product.price*detailQuantity)}`;
-      };
-      document.getElementById('detailMinus').addEventListener('click',()=>{detailQuantity=Math.max(1,detailQuantity-1);update();});
-      document.getElementById('detailPlus').addEventListener('click',()=>{detailQuantity=Math.min(product.stock,detailQuantity+1);update();});
-      document.getElementById('detailAdd').addEventListener('click',()=>addToCart(product.id,detailQuantity));
-    }
-
-    function showProductFromHash() {
-      const match=(location.hash||'').match(/[?&]id=(\\d+)/);
-      if(!match){showPage('shop');return;}
-      const product=products.find(item=>item.id===Number(match[1]));
-      if(!product){showPage('shop');return;}
-      renderProductDetail(product); showPage('product');
-      document.title=`${product.name} | Bliss & Bloom by Chavi`;
-    }
-
-    function renderFeatured() {
-      document.getElementById('featuredGrid').innerHTML = products.slice(0, 4).map(productCard).join('');
-    }
-
-    function renderShop() {
-      const visible = products.filter(product => activeFilter === 'all' || product.cat === activeFilter);
-      document.getElementById('shopGrid').innerHTML = visible.length
-        ? visible.map(productCard).join('')
-        : '<div class="empty-products">No products found in this category yet.</div>';
-      document.querySelectorAll('[data-filter]').forEach(button => {
-        button.classList.toggle('active', button.dataset.filter === activeFilter);
-      });
-    }
-
-    function renderGallery() {
-      const galleryProducts = products.filter(product => product.id <= 13);
-      document.getElementById('galleryGrid').innerHTML = galleryProducts.map(product => `
-        <article class="gallery-item">
-          <img src="${product.img}" alt="${product.name}" loading="lazy" onerror="this.style.opacity='.25';this.alt='Image unavailable';">
-          <div class="gallery-caption">${product.name}</div>
-        </article>`).join('');
-    }
-
-    function showPage(pageName) {
-      const validPages = ['home', 'shop', 'about', 'gallery', 'contact', 'product'];
-      const page = validPages.includes(pageName) ? pageName : 'home';
-      document.querySelectorAll('.page').forEach(section => {
-        section.classList.toggle('active', section.dataset.page === page);
-      });
-      document.querySelectorAll('[data-page-link]').forEach(link => {
-        const selected = link.dataset.pageLink === page;
-        link.classList.toggle('active', selected);
-        if (selected) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      });
-      closeMobileMenu();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      document.title = `${page.charAt(0).toUpperCase() + page.slice(1)} | Bliss & Bloom by Chavi`;
-    }
-
-    function navigateFromHash() {
-      const hash=window.location.hash||'#home';
-      if(hash.startsWith('#product')){showProductFromHash();return;}
-      showPage(hash.slice(1).split('?')[0]);
-    }
-
-    function openMobileMenu() {
-      const nav = document.getElementById('mainNav');
-      nav.classList.add('open');
-      document.getElementById('menuToggle').setAttribute('aria-expanded', 'true');
-      document.getElementById('menuToggle').setAttribute('aria-label', 'Close navigation menu');
-      document.getElementById('menuToggle').textContent = '✕';
-    }
-
-    function closeMobileMenu() {
-      const nav = document.getElementById('mainNav');
-      nav.classList.remove('open');
-      const toggle = document.getElementById('menuToggle');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open navigation menu');
-      toggle.textContent = '☰';
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
-    }
-
-    function addToCart(productId, requestedQuantity = 1) {
-      const product = products.find(item => item.id === Number(productId));
-      if (!product) return;
-      const current = cart.get(product.id);
-      const wanted=(current ? current.quantity : 0)+Number(requestedQuantity);
-      if(product.stock<=0){showToast('Sorry, this product is out of stock.');return;}
-      if(wanted>product.stock){showToast(`Only ${product.stock} available in stock.`);return;}
-      cart.set(product.id,{product,quantity:wanted});
-      renderCart(); showToast(`${product.name} added to your basket ♡`);
-    }
-
-    function changeQuantity(productId, amount) {
-      const id = Number(productId);
-      const entry = cart.get(id);
-      if (!entry) return;
-      const nextQuantity = entry.quantity + amount;
-      // Use the explicit Remove control to remove the final item accidentally less often.
-      if (nextQuantity < 1) return;
-      if(nextQuantity>entry.product.stock){showToast(`Only ${entry.product.stock} available in stock.`);return;}
-      entry.quantity = nextQuantity;
-      cart.set(id, entry);
-      renderCart();
-    }
-
-    function renderCart() {
-      const entries = Array.from(cart.values());
-      const itemCount = entries.reduce((sum, entry) => sum + entry.quantity, 0);
-      const total = entries.reduce((sum, entry) => sum + entry.product.price * entry.quantity, 0);
-      document.getElementById('cartCount').textContent = itemCount;
-      document.getElementById('cartTotal').textContent = money(total);
-
-      const items = document.getElementById('cartItems');
-      const checkoutButton = document.getElementById('checkoutButton');
-      const clearCartButton = document.getElementById('clearCartButton');
-      if (!entries.length) {
-        items.innerHTML = '<div class="cart-empty"><div style="font-size:2.2rem;margin-bottom:10px">🛍</div><strong>Your basket is waiting for something lovely.</strong><br><span>Add a cake or gift to get started.</span></div>';
-        checkoutButton.disabled = true;
-        clearCartButton.disabled = true;
-        clearCartButton.style.display = 'none';
-        return;
-      }
-
-      checkoutButton.disabled = false;
-      clearCartButton.disabled = false;
-      clearCartButton.style.display = 'block';
-      items.innerHTML = entries.map(({ product, quantity }) => `
-        <div class="cart-line">
-          <img class="cart-thumb" src="${product.img}" alt="${product.name}" loading="lazy" onerror="this.style.opacity='.25';">
-          <div>
-            <h3>${product.name}</h3>
-            <p>${money(product.price)} each</p>
-            <div class="qty-control">
-              <button type="button" aria-label="Decrease quantity" data-quantity="${product.id}" data-change="-1" ${quantity <= 1 ? 'disabled' : ''}>−</button>
-              <span>${quantity}</span>
-              <button type="button" aria-label="Increase quantity" data-quantity="${product.id}" data-change="1" ${quantity >= product.stock ? "disabled" : ""}>+</button>
-              <button class="remove-item" type="button" data-remove-item="${product.id}" aria-label="Remove ${product.name} from basket">Remove</button>
-            </div>
-          </div>
-          <div class="cart-line-price">${money(product.price * quantity)}</div>
-        </div>`).join('');
-    }
-
-    function removeFromCart(productId) {
-      const id = Number(productId);
-      const entry = cart.get(id);
-      if (!entry) return;
-      cart.delete(id);
-      renderCart();
-      showToast(`${entry.product.name} removed from your basket`);
-    }
-
-    function clearCart() {
-      if (!cart.size) return;
-      const confirmed = window.confirm('Remove all items from your basket?');
-      if (!confirmed) return;
-      cart.clear();
-      renderCart();
-      showToast('Your basket has been cleared');
-    }
-
-    function openCart() {
-      document.getElementById('cartOverlay').classList.add('open');
-      document.getElementById('cartOverlay').setAttribute('aria-hidden', 'false');
-      document.body.classList.add('no-scroll');
-      document.getElementById('closeCartButton').focus();
-    }
-
-    function closeCart() {
-      document.getElementById('cartOverlay').classList.remove('open');
-      document.getElementById('cartOverlay').setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('no-scroll');
-    }
-
-    function sendWhatsApp(message) {
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    function checkout() {
-      const entries = Array.from(cart.values());
-      if (!entries.length) return;
-
-      const form = document.getElementById('checkoutForm');
-      const name = document.getElementById('orderCustomerName').value.trim();
-      const phone = document.getElementById('orderCustomerPhone').value.trim();
-      const date = document.getElementById('orderDate').value;
-      const occasion = document.getElementById('orderOccasion').value;
-      const fulfilment = document.getElementById('orderFulfilment').value;
-      const address = document.getElementById('orderAddress').value.trim();
-      const specialNotes = document.getElementById('orderSpecialNotes').value.trim();
-
-      if (!form.reportValidity()) return;
-      if (fulfilment === 'Delivery' && !address) {
-        document.getElementById('orderAddress').setCustomValidity('Please enter your delivery address.');
-        document.getElementById('orderAddress').reportValidity();
-        document.getElementById('orderAddress').setCustomValidity('');
-        return;
-      }
-
-      const total = entries.reduce((sum, entry) => sum + entry.product.price * entry.quantity, 0);
-      const lines = entries.map(({ product, quantity }) => `• ${product.name} x ${quantity} — ${money(product.price * quantity)}`);
-      const message = [
-        'Hello Bliss & Bloom by Chavi! ♡',
-        'I would like to place an order:',
-        '',
-        'CUSTOMER DETAILS',
-        `Name: ${name}`,
-        `Contact: ${phone}`,
-        `Needed date: ${date}`,
-        `Occasion: ${occasion}`,
-        `Order method: ${fulfilment}`,
-        ...(fulfilment === 'Delivery' ? [`Delivery address: ${address}`] : []),
-        '',
-        'ORDER ITEMS',
-        ...lines,
-        '',
-        `Product total (delivery not included): ${money(total)}`,
-        `Special requests: ${specialNotes || 'None'}`,
-        '',
-        'Please confirm product availability, delivery charges and the final order. Thank you!'
-      ].join('\n');
-      sendWhatsApp(message);
-    }
-
-    document.addEventListener('click', event => {
-      const card=event.target.closest('[data-open-product]');
-      if(card && !event.target.closest('[data-add-to-cart]')){openProduct(card.dataset.openProduct);return;}
-      const addButton = event.target.closest('[data-add-to-cart]');
-      if (addButton) addToCart(addButton.dataset.addToCart);
-
-      const filterButton = event.target.closest('[data-filter]');
-      if (filterButton) {
-        activeFilter = filterButton.dataset.filter;
-        renderShop();
-      }
-
-      const quantityButton = event.target.closest('[data-quantity]');
-      if (quantityButton) changeQuantity(quantityButton.dataset.quantity, Number(quantityButton.dataset.change));
-
-      const removeButton = event.target.closest('[data-remove-item]');
-      if (removeButton) removeFromCart(removeButton.dataset.removeItem);
-    });
-
-    document.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.matches('[data-open-product]')){event.preventDefault();openProduct(event.target.dataset.openProduct);}});
-    document.getElementById('openCartButton').addEventListener('click', openCart);
-    document.getElementById('closeCartButton').addEventListener('click', closeCart);
-    document.getElementById('checkoutButton').addEventListener('click', checkout);
-    document.getElementById('clearCartButton').addEventListener('click', clearCart);
-    document.getElementById('orderFulfilment').addEventListener('change', event => {
-      const addressField = document.getElementById('deliveryAddressField');
-      const addressInput = document.getElementById('orderAddress');
-      const needsAddress = event.target.value === 'Delivery';
-      addressField.hidden = !needsAddress;
-      addressInput.required = needsAddress;
-      if (!needsAddress) addressInput.value = '';
-    });
-    // Prevent selecting a required date in the past (local browser date).
-    const today = new Date();
-    const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-    document.getElementById('orderDate').min = localToday;
-    document.getElementById('menuToggle').addEventListener('click', () => {
-      const nav = document.getElementById('mainNav');
-      nav.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
-    });
-    document.getElementById('cartOverlay').addEventListener('click', event => {
-      if (event.target.id === 'cartOverlay') closeCart();
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { closeCart(); closeMobileMenu(); }
-    });
-    document.getElementById('contactForm').addEventListener('submit', event => {
-      event.preventDefault();
-      const name = document.getElementById('customerName').value.trim();
-      const phone = document.getElementById('customerPhone').value.trim();
-      const message = document.getElementById('customerMessage').value.trim();
-      if (!name || !message) return;
-      const whatsappMessage = `Hello Bliss & Bloom by Chavi! ♡\n\nName: ${name}\nPhone: ${phone || 'Not provided'}\nMessage: ${message}`;
-      sendWhatsApp(whatsappMessage);
-    });
-
-    window.addEventListener('hashchange', navigateFromHash);
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
-
-    renderFeatured();
-    renderShop();
-    renderGallery();
-    renderCart();
-    navigateFromHash();
-  </script>
 </body>
 </html>
