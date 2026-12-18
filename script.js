@@ -3,19 +3,23 @@ const ADMIN_PASSWORD='2468'; // Change this before publishing.
 const BANK_DETAILS='Please contact us on WhatsApp to receive the bank account details.'; // Add verified bank details here.
 const STORAGE_KEY='blissBloomRedesignProducts_v1';
 const defaultProducts=[
-{id:1,name:'Pink Rose Birthday Cake 1kg',cat:'Cake',price:4200,stock:10,desc:'Vanilla sponge with buttercream roses',img:'images/c1.jpeg'},
-{id:2,name:'Chocolate Drip Cake 1kg',cat:'Cake',price:4500,stock:10,desc:'Rich chocolate with a golden touch',img:'images/c2.jpeg'},
-{id:3,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c3.jpeg'},
-{id:4,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c4.jpeg'},
-{id:5,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c5.jpeg'},
-{id:6,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c6.jpeg'},
-{id:7,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c7.jpeg'},
-{id:8,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c8.jpeg'},
-{id:9,name:'Cupcake Box - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c9.jpeg'},
+{id:1,name:'Pink Rose Birthday Cake',cat:'Cake',price:4200,stock:10,desc:'Vanilla sponge with buttercream roses',img:'images/c1.jpeg'},
+{id:2,name:'Birthday cake',cat:'Cake',price:4500,stock:10,desc:'chocolate with a golden touch',img:'images/c2.jpeg'},
+{id:3,name:'Birthday cake',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c3.jpeg'},
+{id:4,name:'Birthday cake - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c4.jpeg'},
+{id:5,name:'Birthday cake - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c5.jpeg'},
+{id:6,name:'Birthday cake - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c6.jpeg'},
+{id:7,name:'Birthday cake - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c7.jpeg'},
+{id:8,name:'Birthday cake - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c8.jpeg'},
+{id:9,name:'Birthday cake - 6pcs',cat:'Cake',price:2100,stock:10,desc:'A lovely box of assorted cupcakes',img:'images/c9.jpeg'},
 {id:10,name:'Surprise Gift Box',cat:'Gift',price:3500,stock:10,desc:'Chocolates, mini cake and a card',img:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=700'},
 {id:11,name:'Rose Gift Hamper',cat:'Gift',price:5500,stock:10,desc:'Flowers, chocolates and a thoughtful gift',img:'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700'},
-{id:12,name:'Rose Quartz Crystal Bracelet',cat:'Crystal',price:2800,stock:10,desc:'A delicate crystal bracelet',img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700'},
-{id:13,name:'Amethyst Crystal Cluster',cat:'Crystal',price:4900,stock:10,desc:'A beautiful crystal creation',img:'https://images.unsplash.com/photo-1596430650638-8a1b0f2a1a0b?w=700'},
+{id:12,name:'crystal ball',cat:'Crystal',price:2800,stock:10,desc:'A cute cat and butterflies',img:'images/cristal1.jpeg'},
+{id:13,name:'crystal ball',cat:'Crystal',price:4900,stock:10,desc:'toothless dragon',img:'images/cristal2.jpeg'},
+{id:14,name:'crystal ball',cat:'Crystal',price:4900,stock:10,desc:'beautiful dolphine',img:'images/cristal3.jpeg'},
+{id:15,name:'crystal ball',cat:'Crystal',price:4900,stock:10,desc:'A sailing ship',img:'images/cristal4.jpeg'},
+{id:16,name:'crystal ball',cat:'Crystal',price:4900,stock:10,desc:'beatufiful deer',img:'images/cristal5.jpeg'},
+
 {id:14,name:'Crystal + Cake Combo',cat:'Gift',price:6800,stock:0,desc:'Mini cake, crystal and card',img:'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=700'}];
 let products=loadProducts(),cart=new Map(),activeFilter='all';
 function loadProducts(){try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY));if(Array.isArray(p))return p}catch(e){}return defaultProducts.map(x=>({...x}))}
