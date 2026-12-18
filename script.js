@@ -20,6 +20,16 @@ const defaultProducts=[
 {id:15,name:'crystal ball',cat:'Crystal',price:1100,stock:10,desc:'A sailing ship',img:'images/cristal4.jpeg'},
 {id:16,name:'crystal ball',cat:'Crystal',price:1100,stock:10,desc:'beatufiful deer',img:'images/cristal5.jpeg'},
 {id:17,name:'eyeliner',cat:'Beauty accessories',price:590,stock:10,desc:'eye liner',img:'images/eyeliner1.jpeg'},
+{id:18,name:'eyeliner',cat:'Beauty accessories',price:590,stock:10,desc:'eye liner',img:'images/eyeliner2.jpeg'},
+{id:19,name:'fakenail',cat:'Beauty accessories',price:590,stock:10,desc:'fakenail',img:'images/fakenail1.jpeg'},
+{id:20,name:'fakenail',cat:'Beauty accessories',price:590,stock:10,desc:'fakenail',img:'images/fakenail2.jpeg'},
+{id:21,name:'fakenail',cat:'Beauty accessories',price:590,stock:10,desc:'fakenail',img:'images/fakenail3.jpeg'},
+{id:22,name:'fakenail',cat:'Beauty accessories',price:590,stock:10,desc:'fakenail',img:'images/fakenail4.jpeg'},
+{id:23,name:'fakenail',cat:'Beauty accessories',price:590,stock:10,desc:'fakenail',img:'images/fakenail5.jpeg'},
+{id:24,name:'fakenail',cat:'Beauty accessories',price:590,stock:10,desc:'fakenail',img:'images/fakenail6.jpeg'},
+{id:17,name:'liquid lipstick',cat:'Beauty accessories',price:590,stock:10,desc:'liquid lipstick',img:'images/liquidlip1.jpeg'},
+{id:17,name:'liquid lipstick',cat:'Beauty accessories',price:590,stock:10,desc:'liquid lipstick',img:'images/liquidlip2.jpeg'},
+{id:17,name:'foundation',cat:'Beauty accessories',price:990,stock:10,desc:'miss rose foundation',img:'images/foundation1.jpeg'},
 
 {id:14,name:'Crystal + Cake Combo',cat:'Gift',price:6800,stock:0,desc:'Mini cake, crystal and card',img:'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=700'}];
 let products=loadProducts(),cart=new Map(),activeFilter='all';
