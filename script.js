@@ -19,6 +19,7 @@ const defaultProducts=[
 {id:14,name:'crystal ball',cat:'Crystal',price:1100,stock:10,desc:'beautiful dolphine',img:'images/cristal3.jpeg'},
 {id:15,name:'crystal ball',cat:'Crystal',price:1100,stock:10,desc:'A sailing ship',img:'images/cristal4.jpeg'},
 {id:16,name:'crystal ball',cat:'Crystal',price:1100,stock:10,desc:'beatufiful deer',img:'images/cristal5.jpeg'},
+{id:17,name:'eyeliner',cat:'Beauty accessories',price:590,stock:10,desc:'eye liner',img:'images/eyeliner1.jpeg'}
 
 {id:14,name:'Crystal + Cake Combo',cat:'Gift',price:6800,stock:0,desc:'Mini cake, crystal and card',img:'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=700'}];
 let products=loadProducts(),cart=new Map(),activeFilter='all';
