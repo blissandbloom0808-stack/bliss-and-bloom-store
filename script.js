@@ -27,9 +27,22 @@ const defaultProducts=[
 {id:22,name:'fakenail',cat:'Beauty accessories',price:590,stock:10,desc:'fakenail',img:'images/fakenail4.jpeg'},
 {id:23,name:'fakenail',cat:'Beauty accessories',price:590,stock:10,desc:'fakenail',img:'images/fakenail5.jpeg'},
 {id:24,name:'fakenail',cat:'Beauty accessories',price:590,stock:10,desc:'fakenail',img:'images/fakenail6.jpeg'},
-{id:17,name:'liquid lipstick',cat:'Beauty accessories',price:590,stock:10,desc:'liquid lipstick',img:'images/liquidlip1.jpeg'},
-{id:17,name:'liquid lipstick',cat:'Beauty accessories',price:590,stock:10,desc:'liquid lipstick',img:'images/liquidlip2.jpeg'},
-{id:17,name:'foundation',cat:'Beauty accessories',price:990,stock:10,desc:'miss rose foundation',img:'images/foundation1.jpeg'},
+{id:25,name:'liquid lipstick',cat:'Beauty accessories',price:590,stock:10,desc:'liquid lipstick',img:'images/liquidlip1.jpeg'},
+{id:26,name:'liquid lipstick',cat:'Beauty accessories',price:590,stock:10,desc:'liquid lipstick',img:'images/liquidlip2.jpeg'},
+{id:27,name:'foundation',cat:'Beauty accessories',price:990,stock:10,desc:'miss rose foundation',img:'images/foundation1.jpeg'},
+{id:28,name:'hair clip',cat:'Beauty accessories',price:190,stock:10,desc:'araliya clip',img:'images/araliy1.jpeg'},
+{id:24,name:'hair clip',cat:'Beauty accessories',price:190,stock:10,desc:'araliya clip',img:'images/araliy2.jpeg'},
+{id:24,name:'hair clipr',cat:'Beauty accessories',price:190,stock:10,desc:'Butterfly clip',img:'images/butterfly1.jpeg'},
+{id:25,name:'earings',cat:'Beauty accessories',price:190,stock:10,desc:'earings',img:'images/earing1.jpeg'}
+{id:24,name:'pefume',cat:'Beauty accessories',price:450,stock:10,desc:'V.I.P perfume',img:'images/perfume1.jpeg'},
+{id:24,name:'Wallet',cat:'Beauty accessories',price:650,stock:50,desc:'cute wallet',img:'images/purse1.jpeg'},
+{id:24,name:'earing pair',cat:'Beauty accessories',price:100,stock:150,desc:'earing pair',img:'images/earing1.jpeg'},
+{id:24,name:'earing pair',cat:'Beauty accessories',price:100,stock:150,desc:'earing pair',img:'images/earing2.jpeg'},
+{id:24,name:'earing pair',cat:'Beauty accessories',price:100,stock:150,desc:'earing pair',img:'images/earing3.jpeg'},
+{id:24,name:'earing pair',cat:'Beauty accessories',price:100,stock:150,desc:'earing pair',img:'images/earing4.jpeg'},
+
+
+
 
 {id:14,name:'Crystal + Cake Combo',cat:'Gift',price:6800,stock:0,desc:'Mini cake, crystal and card',img:'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=700'}];
 let products=loadProducts(),cart=new Map(),activeFilter='all';
