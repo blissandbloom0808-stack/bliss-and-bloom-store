@@ -66,6 +66,8 @@ function toggleAddress(){const yes=document.getElementById('fulfilment').value==
 function togglePayment(){const bank=document.querySelector('input[name="payment"]:checked')?.value==='Bank Transfer';document.getElementById('bankTransferFields').hidden=!bank;document.getElementById('paymentSlip').required=bank}
 document.getElementById('paymentSlip').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('slipName').textContent=f?`Selected: ${f.name} (${Math.round(f.size/1024)} KB)`:'';if(f&&f.size>8*1024*1024){alert('Please select a file smaller than 8 MB.');e.target.value='';document.getElementById('slipName').textContent=''}});
 document.getElementById('needDate').min=new Date().toISOString().split('T')[0];
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDxHZa1RR6Y4I3m3ux-U3G5zjrJt2BWh8cvoJLYeqz-IgMgpYNzKbFWsd1WExOsQE/exec";
+
 async function submitOrder(e) {
   e.preventDefault();
   if (!cart.size) {
@@ -75,12 +77,20 @@ async function submitOrder(e) {
 
   const rows = [...cart.values()];
   const total = rows.reduce((s, x) => s + x.p.price * x.qty, 0);
+  const paymentEl = document.querySelector('input[name="payment"]:checked');
+  const payment = paymentEl ? paymentEl.value : 'Not selected';
+  const slipEl = document.getElementById('paymentSlip');
+  const slip = slipEl && slipEl.files ? slipEl.files[0] : null;
+
+  const customerName = document.getElementById('buyerName')?.value.trim() || '';
+  const phone = document.getElementById('buyerPhone')?.value.trim() || '';
+  const address = document.getElementById('buyerAddress')?.value.trim() || 'Not applicable';
 
   // Google Sheet එකට යවන order data
   const payload = {
-    customerName: document.getElementById('customerName')?.value || '',
-    phone: document.getElementById('phone')?.value || '',
-    address: document.getElementById('address')?.value || '',
+    customerName,
+    phone,
+    address,
     items: rows.map(x => ({
       productId: x.p.id,
       productName: x.p.name,
@@ -96,21 +106,39 @@ async function submitOrder(e) {
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
-    });
-    toast('Order saved to sheet!');
+    })
   } catch (err) {
-    toast('Could not save order.');
+    console.error('Sheet save error:', err);
   }
 
-  // කලින් තිබ්බ විදිහටම WhatsApp open වෙන්න
-  const msg = 'Hello Bliss & Bloom! ...';
+  // WhatsApp message එක හදනවා
+  const lines = rows.map(x => `• ${x.p.name} × ${x.qty} — ${money(x.p.price * x.qty)}`).join('\n');
+  const msg = `🌸 *NEW ORDER — BLISS & BLOOM BY CHAVI*\n\n*Items*\n${lines}\n\n*Total:* ${money(total)}\n\n*Customer:* ${customerName}\n*Phone:* ${phone}\n*Required date:* ${document.getElementById('needDate')?.value || ''}\n*Occasion:* ${document.getElementById('occasion')?.value || ''}\n*Fulfilment:* ${document.getElementById('fulfilment')?.value || ''}\n*Address:* ${address}\n*Payment method:* ${payment}\n*Special requests:* ${document.getElementById('notes')?.value.trim() || 'None'}\n${slip ? `\n*Payment slip selected:* ${slip.name}\nPlease attach the selected payment slip file in this WhatsApp chat.` : ''}\n\nPlease confirm availability, delivery charges and order details. Thank you!`;
+
   const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
-  window.open(url, '_blank');
+  window.open(url, '_blank', 'noopener,noreferrer');
+
+  if (slip) {
+    toast('Order saved! Please attach the selected slip file in WhatsApp.');
+  } else {
+    toast('Order saved & WhatsApp opened!');
+  }
 }
 
-const rows=[...cart.values()];const total=rows.reduce((s,x)=>s+x.p.price*x.qty,0);const lines=rows.map(x=>`• ${x.p.name} × ${x.qty} — ${money(x.p.price*x.qty)}`).join('\n');const msg=`🌸 *NEW ORDER — BLISS & BLOOM BY CHAVI*\n\n*Items*\n${lines}\n\n*Total:* ${money(total)}\n\n*Customer:* ${document.getElementById('buyerName').value.trim()}\n*Phone:* ${document.getElementById('buyerPhone').value.trim()}\n*Required date:* ${document.getElementById('needDate').value}\n*Occasion:* ${document.getElementById('occasion').value}\n*Fulfilment:* ${document.getElementById('fulfilment').value}\n*Address:* ${document.getElementById('buyerAddress').value.trim()||'Not applicable'}\n*Payment method:* ${payment}\n*Special requests:* ${document.getElementById('notes').value.trim()||'None'}\n${slip?`\n*Payment slip selected:* ${slip.name}\nPlease attach the selected payment slip file in this WhatsApp chat.`:''}\n\nPlease confirm availability, delivery charges and order details. Thank you!`;
-const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);window.open(url,'_blank','noopener,noreferrer');if(slip){toast('WhatsApp opened. Please attach the selected slip file in the chat.')}else{toast('WhatsApp opened to send your order.')} }
-function contactWhatsApp(e){e.preventDefault();const msg=`Hello Bliss & Bloom! My name is ${document.getElementById('contactName').value}. Phone: ${document.getElementById('contactPhone').value}. Enquiry: ${document.getElementById('contactMessage').value}`;window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener')}
-function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
-document.getElementById('bankDetails').textContent=BANK_DETAILS;document.getElementById('year').textContent=new Date().getFullYear();renderAll();navigate();
-const SCRIPT_URL ="https://script.google.com/macros/s/AKfycbxDxHZa1RR6Y4I3m3ux-U3G5zjrJt2BWh8cvoJLYeqz-IgMgpYNzKbFWsd1WExOsQE/exec"
+function contactWhatsApp(e) {
+  e.preventDefault();
+  const msg = `Hello Bliss & Bloom! My name is ${document.getElementById('contactName').value}. Phone: ${document.getElementById('contactPhone').value}. Enquiry: ${document.getElementById('contactMessage').value}`;
+  window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+}
+
+function toast(s) {
+  const t = document.getElementById('toast');
+  t.textContent = s;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+document.getElementById('bankDetails').textContent = BANK_DETAILS;
+document.getElementById('year').textContent = new Date().getFullYear();
+renderAll();
+navigate();
