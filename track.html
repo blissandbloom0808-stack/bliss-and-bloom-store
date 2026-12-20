@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Order | Bliss & Bloom</title>
+  <style>
+    :root {
+      --bg: #fdf8f5;
+      --card: #ffffff;
+      --text: #2c221e;
+      --muted: #786a65;
+      --border: #eadfd9;
+      --primary: #b86f73;
+      --primary-dark: #9a585c;
+      --pending-bg: #fef3c7;
+      --pending-text: #92400e;
+      --done-bg: #d1fae5;
+      --done-text: #065f46;
+      --cancel-bg: #fee2e2;
+      --cancel-text: #991b1b;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px 16px; min-height: 100vh; }
+    .container { max-width: 560px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .header h1 { margin: 0 0 6px; font-size: 1.7rem; color: var(--primary-dark); }
+    .header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .back-link { display: inline-block; margin-bottom: 16px; color: var(--primary-dark); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 4px 18px rgba(44,34,30,0.04); margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    input { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.95rem; outline: none; }
+    input:focus { border-color: var(--primary); }
+    button { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    button:hover { background: var(--primary-dark); }
+    .order-card { border: 1px solid var(--border); border-radius: 14px; padding: 18px; background: var(--card); margin-top: 14px; }
+    .order-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .order-id { font-weight: 700; font-size: 1rem; }
+    .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .status-Pending { background: var(--pending-bg); color: var(--pending-text); }
+    .status-Completed { background: var(--done-bg); color: var(--done-text); }
+    .status-Cancelled { background: var(--cancel-bg); color: var(--cancel-text); }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .items { margin: 12px 0; padding: 10px 12px; background: #faf6f3; border-radius: 10px; font-size: 0.9rem; line-height: 1.5; }
+    .total { display: flex; justify-content: space-between; font-weight: 700; padding-top: 8px; border-top: 1px solid var(--border); }
+    .msg { text-align: center; color: var(--muted); padding: 16px; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Back to Shop</a>
+    <div class="header">
+      <h1>Track Your Order</h1>
+      <p>Enter your phone number to check live order status</p>
+    </div>
+
+    <div class="card">
+      <form id="trackForm">
+        <div class="field">
+          <label for="phoneInput">Phone Number *</label>
+          <input type="tel" id="phoneInput" placeholder="e.g. 0771234567" required />
+        </div>
+        <div class="field">
+          <label for="orderIdInput">Order ID (Optional)</label>
+          <input type="number" id="orderIdInput" placeholder="e.g. 5" />
+        </div>
+        <button type="submit">Check Status</button>
+      </form>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://yhiuqbxcroqoclmndwty.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_aYdbshKOcCffEAVRoiu-rw_L2mUzBWM";
+
+    function money(n) {
+      return "Rs. " + Number(n || 0).toLocaleString("en-US");
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function formatItems(items) {
+      if (!Array.isArray(items) || items.length === 0) return "No items listed";
+      return items.map(i => `${esc(i.name || i.productId || "Item")} × ${i.qty || i.quantity || 1}`).join("<br>");
+    }
+
+    function statusNote(status) {
+      if (status === "Completed") return "Your order is completed! Thank you for shopping with Bliss & Bloom.";
+      if (status === "Cancelled") return "This order has been cancelled. Contact us on WhatsApp if you need help.";
+      return "We have received your order and it is currently being processed.";
+    }
+
+    document.getElementById("trackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phone = document.getElementById("phoneInput").value.trim();
+      const orderId = document.getElementById("orderIdInput").value.trim();
+      const resultsEl = document.getElementById("results");
+
+      resultsEl.innerHTML = '<div class="card msg">Checking your order status...</div>';
+
+      let url = `${SUPABASE_URL}/rest/v1/orders?select=id,created_at,customer_name,phone,items,total,status,required_date,fulfilment&phone=eq.${encodeURIComponent(phone)}&order=created_at.desc`;
+      if (orderId) {
+        url += `&id=eq.${encodeURIComponent(orderId)}`;
+      }
+
+      try {
+        const res = await fetch(url, {
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`
+          }
+        });
+        if (!res.ok) throw new Error("Could not fetch order details.");
+        const orders = await res.json();
+
+        if (!orders.length) {
+          resultsEl.innerHTML = '<div class="card msg">No orders found for that phone number. Please check and try again.</div>';
+          return;
+        }
+
+        resultsEl.innerHTML = orders.map(o => {
+          const st = o.status || "Pending";
+          const date = o.created_at ? new Date(o.created_at).toLocaleString() : "-";
+          return `
+            <div class="order-card">
+              <div class="order-top">
+                <div class="order-id">Order #${esc(o.id)}</div>
+                <span class="badge status-${esc(st)}">${esc(st)}</span>
+              </div>
+              <div class="muted">${esc(date)}${o.required_date ? ` • Needed: ${esc(o.required_date)}` : ""}</div>
+              <p class="muted" style="margin: 8px 0 0;">${statusNote(st)}</p>
+              <div class="items">${formatItems(o.items)}</div>
+              <div class="total">
+                <span>Total</span>
+                <span>${money(o.total)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        resultsEl.innerHTML = `<div class="card msg">Error: ${esc(err.message)}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
